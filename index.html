@@ -75,7 +75,7 @@ h1{font:800 19px/1.05 'Baloo 2',sans-serif;margin:0;color:var(--butter);letter-s
 @keyframes bob{50%{transform:translateY(-6px)}}
 #tip{position:absolute;left:10px;right:10px;bottom:10px;background:var(--paper);border-radius:14px;padding:10px 12px;box-shadow:0 8px 26px rgba(0,0,0,.3);display:none;gap:10px;align-items:center;border-left:5px solid var(--butter);z-index:3}
 #tip.on{display:flex}#tip p{margin:0;font-size:14px;line-height:1.35;flex:1;font-weight:600}#tip .btn{flex:none;min-height:40px;align-items:center}
-.gchip{margin-left:auto;border:0;border-radius:10px;background:var(--butter);color:#2a2000;font:800 11px Nunito,sans-serif;padding:2px 9px;cursor:pointer;min-height:22px}
+.gchip+.gchip{margin-left:6px}.gchip{margin-left:auto;border:0;border-radius:10px;background:var(--butter);color:#2a2000;font:800 11px Nunito,sans-serif;padding:2px 9px;cursor:pointer;min-height:22px}
 .gbar{height:7px;background:#eee8d4;border-radius:4px;overflow:hidden;margin:4px 0 2px}.gbar span{display:block;height:100%;background:var(--ok);border-radius:4px}.goals li{border-bottom:1px solid var(--line)}
 .pbtn{position:absolute;right:8px;top:8px;border:0;border-radius:18px;background:rgba(16,36,24,.72);color:#fff;font:800 12px Nunito,sans-serif;padding:7px 12px;cursor:pointer;z-index:2}
 #pbar{display:none;position:absolute;left:8px;right:8px;bottom:8px;background:rgba(255,253,246,.94);border-radius:14px;padding:6px 10px 10px;box-shadow:0 8px 26px rgba(0,0,0,.3);z-index:4}#pbar .tabs{margin:4px 0 6px}.pacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pacts .btn{align-items:center}
@@ -140,7 +140,7 @@ select{font:16px Nunito,sans-serif;padding:8px;border-radius:10px;border:1px sol
     <div class="chip pips" id="en" aria-label="Energy"></div>
     <div class="meter"><span>Fællesskab</span><div class="bar"><span id="stB"></span></div></div>
     <div class="meter h"><span>Hygge</span><div class="bar"><span id="hyB"></span></div></div>
-    <div class="marks"><span id="rm"></span><span id="wn"></span><span id="bt"></span><button class="gchip" id="bGoals">Goals</button></div>
+    <div class="marks"><span id="rm"></span><span id="wn"></span><span id="bt"></span><button class="gchip" id="bGoals">Goals</button><button class="gchip" id="bHome">Household</button></div>
   </div>
 </header>
 <main class="play"><div id="stage"><canvas id="cv"></canvas><div id="ticker"></div><div id="toast"></div><button id="bPhoto" class="pbtn" aria-label="Photo mode">Photo</button><div id="tip"><p></p><button class="btn pri" id="tipOk">Got it</button></div><div id="pbar"><div class="tabs"><button data-d="live">Live</button><button data-d="0.03">Morning</button><button data-d="0.3">Noon</button><button data-d="0.62">Golden</button><button data-d="0.75">Dusk</button><button data-d="0.88">Night</button></div><div class="pacts"><button class="btn pri" id="pCap">Take photo</button><button class="btn" id="pDone">Done</button></div></div></div></main>
@@ -260,6 +260,7 @@ const SHOP=[
  {id:'catbeds',c:'Cats',n:'Cosy cat beds',d:'One by the stove, one under the window. Rainy weeks stop being a problem',cost:400},
  {id:'catgrass',c:'Cats',n:'Catnip and cat-grass planter',d:'A long planter by the catio. Cats roll in it; bees like the catnip flowers',cost:150},
  {id:'bells',c:'Cats',n:'Bell collars',d:'Safety collars with little bells — the birds hear them coming',cost:120},
+ {id:'tv',c:'House',n:'Little TV',d:'A small TV on a teak cabinet in the living-room corner. For rainy evenings and the football',cost:1200},
  {id:'stove',c:'House',n:'Wood-burning stove',d:'Brændeovn — cosy autumn weekends, extra energy from September',cost:6800},
  {id:'sugar',c:'Pantry',n:'Sugar',d:'1 kg bag from the købmand',cost:15,cons:'sugar'},
  {id:'flour',c:'Pantry',n:'Flour',d:'1 kg bag',cost:12,cons:'flour'}
@@ -323,7 +324,7 @@ function showTip(){const id=TQ.shift(),el=$('#tip');if(!id){tipOn=false;el.class
 /* ---------- season goals ---------- */
 const GOALPOOL=[
  {id:'host',n:'Host three gatherings',t:3,v:()=>S.sc.host},{id:'jars',n:'Put up nine jars of preserves',t:9,v:()=>S.sc.jars},{id:'harvest',n:'Bring in eight harvests',t:8,v:()=>S.sc.harvest},
- {id:'gifts',n:'Give four gifts to neighbours',t:4,v:()=>S.sc.gifts},{id:'insp',n:'Pass a garden inspection with no remarks',t:1,v:()=>S.sc.insp},{id:'nature',n:'Reach Nature 60',t:60,v:()=>Math.round(S.bio)},{id:'spot',n:'Spot 6 kinds of wildlife',t:6,v:()=>Object.keys(S.seen||{}).length},{id:'waste',n:'Get rid of 8 loads of garden waste properly',t:8,v:()=>Math.round(S.sc.gw||0)},{id:'fw',n:'Do both fællesarbejde days',t:2,v:()=>S.fw||0},
+ {id:'gifts',n:'Give four gifts to neighbours',t:4,v:()=>S.sc.gifts},{id:'insp',n:'Pass a garden inspection with no remarks',t:1,v:()=>S.sc.insp},{id:'nature',n:'Reach Nature 60',t:60,v:()=>Math.round(S.bio)},{id:'lego',n:'Finish a Lego kit',t:1,v:()=>S.sc.lego||0},{id:'jig',n:'Finish two jigsaws',t:2,v:()=>S.sc.jig||0},{id:'spot',n:'Spot 6 kinds of wildlife',t:6,v:()=>Object.keys(S.seen||{}).length},{id:'waste',n:'Get rid of 8 loads of garden waste properly',t:8,v:()=>Math.round(S.sc.gw||0)},{id:'fw',n:'Do both fællesarbejde days',t:2,v:()=>S.fw||0},
  {id:'beauty',n:'Reach Beauty 70',t:70,v:()=>beauty()},{id:'friend',n:'Become firm friends with a neighbour',t:80,v:()=>Math.max(S.nb.L,S.nb.R,S.nb.B)},{id:'standing',n:'Reach Fællesskab 70',t:70,v:()=>S.standing},
  {id:'show',n:'Win the apple show',t:1,v:()=>S.sc.show},{id:'sell',n:'Earn 500 kr at the harvest market',t:500,v:()=>S.sc.sold},{id:'buys',n:'Add two new things to the garden',t:2,v:()=>S.sc.buys},
  {id:'clean',n:'Garden the whole season without sprays',t:1,v:()=>S.sc.chem?0:S.week>=43?1:0}];
@@ -424,7 +425,7 @@ function rel(k,n){S.nb[k]=clamp(S.nb[k]+n,0,100)}
 function relWord(v){return v>=80?'Firm friends':v>=60?'Friendly':v>=40?'Cordial':v>=25?'Frosty':'Barely speaking'}
 function treeR(k){return S.trees[k]?S.trees[k].r:0}
 function shaded(){return S.trees.im.r>3.05}
-function beauty(){let b=52;b-=Math.max(0,S.grass-3)*6;b-=S.weeds*.35;for(const k in S.hedge)if(S.hedge[k]>S.hedgeLimit)b-=6;b+=S.flowers*6;
+function beauty(){let b=52+(winOn()?2:0);b-=Math.max(0,S.grass-3)*6;b-=S.weeds*.35;for(const k in S.hedge)if(S.hedge[k]>S.hedgeLimit)b-=6;b+=S.flowers*6;
  if(S.own.roses)b+=8;if(S.own.climb)b+=5;if(S.own.pergola)b+=5;if(S.own.cherry)b+=3;if(S.own.pear)b+=3;b-=cntFallen()*.5;b-=S.leaves*.3;b-=Math.max(0,gwT()-5)*1.2;return clamp(Math.round(b),0,100)}
 function cntFallen(){let f=0;for(const k in S.trees)f+=S.trees[k].fallen||0;return f}
 function mowCost(){return S.own.emower?1:2}
@@ -464,14 +465,14 @@ function tray(id){
  const hs={L:'left',R:'right',B:'back',F:'front'};
  if(id==='house'){t='Buttercup Cottage';s=`40 m² single-storey wooden cottage · tidiness ${Math.round(S.clean)}%`;
   ac('Your household','People and pets',()=>openFamily(false),{pri:1});
-  ac('Clean the house','2 energy',()=>act(2,0,()=>{S.clean=100;S.hygge+=4;sfx('chime');log('Swept, dusted and aired the cottage.')}));
+  ac('Clean the house','Choose a job: tidy, dishes, floors, windows…',()=>openClean());
   ac('Furnish the cottage','Shop: house',()=>openShop('House'))}
  else if(id==='kitchen'||id==='dining'||id==='living'){const tid=`tidiness ${Math.round(S.clean)}%`;
   if(id==='kitchen'){t='The galley kitchen';s=(S.own.kitchen2?'Sage-green galley and red enamel range':'Along the left wall, with the island beside it')+' · '+tid;ac('Cook something','Jams, cakes, suppers',()=>openKitchen(),{pri:1})}
   if(id==='dining'){t='The dining table';s='Four chairs by the glass doors to the patio · '+tid;ac('Host a gathering','2 energy · needs a dish',()=>openHost(),{pri:1});ac('Coffee at the table','1 energy · hygge',()=>act(1,0,()=>{S.hygge+=5+(S.own.lamp?2:0);log('Coffee at the table, watching the patio through the glass doors.')}))}
   if(id==='living'){t='The living area';s='Two steps down, half-height wall on the right · '+tid;ac('Put your feet up','1 energy · hygge',()=>act(1,0,()=>{S.hygge+=6+(S.own.sofa?4:0)+(S.own.radio?2:0)+(S.own.rugs?1:0);log('Feet up on the sofa with the radio on.')}),{pri:1});
-   if(S.own.stove)ac('Light the stove','1 energy · cosy',()=>act(1,0,()=>{S.hygge+=S.week>=36?10:4;log('The brændeovn crackles.')}));ac('Furnish','Shop: house',()=>openShop('House'))}
-  ac('Clean the house','2 energy',()=>act(2,0,()=>{S.clean=100;S.hygge+=4;sfx('chime');log('Swept, dusted and aired the cottage.')}));
+   if(S.own.stove)ac('Light the stove','1 energy · cosy',()=>act(1,0,()=>{S.hygge+=S.week>=36?10:4;log('The brændeovn crackles.')}));indoorTray(ac);ac('Furnish','Shop: house',()=>openShop('House'))}
+  ac('Clean the house','Choose a job',()=>openClean());
   ac('Go outside','Back into the garden',()=>goOutside())}
  else if(id==='outhouse'){t='The outhouse';s=`Little toilet and sink · ${Math.round(S.loo)}% clean`;ac('Scrub the loo','1 energy',()=>act(1,0,()=>{S.loo=100;log('The outhouse sparkles. Nobody will thank you.')}));waterTray(ac)}
  else if(id==='grass'||id==='path'){t='The lawn';s=`Grass about ${Math.round(2+S.grass*2)} cm${S.grass>5?' — buttercups everywhere, the board will notice':S.grass<1.5?' — neat stripes':''}${S.leaves>5?' · leaves to rake':''}${S.own.robot?' · robot mower on duty':''}`;
@@ -705,7 +706,7 @@ function jobs(){const J=[],o=S.own,add=j=>{if(j)J.push(j)};
  S.beds.forEach((b,i)=>{const B=BEDS[i];if(b.crop&&!b.dead&&b.g>=CROPS[b.crop].wk)add(jobFrom('bed'+i,/^Harvest/,'Ready to harvest',8,[B[0]+B[2]/2,B[1]+B[3]/2]));else if(b.dead)add(jobFrom('bed'+i,/^Clear/,'Died off',2,[B[0]+B[2]/2,B[1]+B[3]/2]));else if(!b.crop&&S.week>=15&&S.week<=30)add(jobFrom('bed'+i,/^Plant/,'Empty and waiting',2,[B[0]+B[2]/2,B[1]+B[3]/2]))});
  if(S.weather!=='rain'&&S.beds.some(b=>b.crop&&!b.dead&&b.water<=0))add(jobFrom('bed0',/^Water/,'Thirsty beds',6,null));
  if(S.weeds>45)add(jobFrom('bed0',/^Weed/,`Weeds at ${Math.round(S.weeds)}%`,S.weeds>70?7:4,null));
- if(S.clean<55)add(jobFrom('house',/^Clean/,`Tidiness ${Math.round(S.clean)}%`,S.clean<35?7:3,[7.6,2.6]));
+ if(S.clean<55){const k=S.clean<35?'floors':'tidy',c=CLEAN[k];J.push({id:'house',l:c.l,place:'The cottage',why:`Tidiness ${Math.round(S.clean)}%`,u:S.clean<35?7:3,e:c.e,fn:()=>cleanTask(k),pick:false,at:[7.6,2.6]})}
  if(gwT()>6)add(contOn()?jobFrom('gw',/green container/,'The container is out now',7,[1.75,5.8]):jobFrom('gw',/compost|trailer/i,`${gwWord()} in the heap`,gwT()>10?6:3,[1.75,5.8]));
  if(S.week>=41&&S.water!=='off')add(jobFrom('outhouse',/^Close the water/,'Before the frost',S.week>=42?9:4,[1.8,3.5]));
  return J.sort((a,b)=>b.u-a.u)}
@@ -777,6 +778,53 @@ function drawCatGrass(){const x0=CX0,x1=CX1,y=CY1+.1;box(x0,y,x1-x0,.32,.22,'#9a
 function drawCatTreeIn(){const x=11.25,y=2.25;cyl(x,y,.24,0,.06,'#c9b79a');for(const[dx,top]of[[-.08,1.2],[.09,.75]])cyl(x+dx,y+.02,.05,.06,top,'#d8c39a','#e8d8b0');
  cyl(x,y,.24,.55,.62,'#c9b79a','#e9ddc5');cyl(x-.05,y,.26,1.2,1.27,'#c9b79a','#e9ddc5');{const p=pj(x-.05,y,1.3);ell(p[0],p[1],.2,.12,'#a8743e');ell(p[0],p[1]-.01,.14,.08,'#e9ddc5')}{const p=pj(x+.12,y+.02,.55);circ(p[0],p[1],.05,'#c9744f');line(p,[p[0],p[1]-.12],'#888',.008)}}
 function drawCatBeds(){for(const[x,y,c]of[[10.4,6.1,'#c9744f'],[8.2,2.33,'#5f86a8']]){const p=pj(x,y,.02);ell(p[0],p[1],.27,.17,shd(c,-.15));ell(p[0],p[1]-.03,.25,.15,c);ell(p[0],p[1]-.04,.17,.1,'#f1ebdc')}}
+
+/* ---------- indoor life: cleaning jobs, TV, Lego and jigsaws ---------- */
+const CLEAN={tidy:{l:'Quick tidy',e:1,c:25,h:1,m:'Put things back where they belong and plumped the cushions.'},
+ dishes:{l:'Do the dishes',e:1,c:20,h:1,m:'Washed up, dried up and put away. The sink is visible again.'},
+ floors:{l:'Hoover and mop the floors',e:2,c:45,h:2,m:()=>nKind('cat')?`Hoovered every corner. Enough cat fur under the sofa to knit another ${nKind('cat')>1?'cat':'one'}.`:'Hoovered every corner, including under the sofa: one sock and a lost teaspoon.'},
+ windows:{l:'Wash the windows',e:2,c:20,h:2,m:'Washed every window inside and out. The garden looks sharper, and so does the cottage from the path.',fx:()=>{S.winW=S.week+S.year*60}},
+ beds:{l:'Fresh sheets and air the duvets',e:1,c:15,h:5,m:'Fresh sheets, and the duvets aired over the patio rail all afternoon.'},
+ deep:{l:'Hovedrengøring — the big clean',e:3,c:100,h:6,m:'Top to bottom: cupboards emptied, floors scrubbed, windows open. The whole cottage smells of green soap.'}};
+const winOn=()=>S.winW&&S.week+S.year*60-S.winW<4;
+function cleanTask(k){const c=CLEAN[k];act(c.e,0,()=>{S.clean=Math.min(100,S.clean+c.c);S.hygge+=c.h;if(c.fx)c.fx();if(k==='deep'||S.clean>=100)sfx('chime');log(typeof c.m==='function'?c.m():c.m)})}
+function openClean(){card({t:'Cleaning',b:`<p>Tidiness is <b>${Math.round(S.clean)}%</b>. ${S.clean<40?'It is getting grubby — guests will notice.':S.clean<70?'Lived in.':'Pretty spick and span.'}</p><p class="small">Pick one job; you can do another afterwards.</p>`,
+ c:Object.entries(CLEAN).map(([k,c])=>({l:c.l,n:`${c.e} energy · +${c.c}% tidy${k==='windows'?' · garden beauty up for a month':k==='beds'?' · cosy':''}`,fn:()=>{setTimeout(()=>cleanTask(k),30)}})).concat([{l:'Not now'}])})}
+const KITS=[{id:'nyhavn',n:'Nyhavn townhouses',c:['#e0662a','#f2c12e','#3f6fa8','#e9e2d0']},{id:'mill',n:'Windmill',c:['#e9e2d0','#c0392b','#8a6440']},{id:'ferry',n:'Harbour ferry',c:['#3f6fa8','#e9e2d0','#d22a1e']},{id:'light',n:'Lighthouse',c:['#e9e2d0','#d22a1e','#2f2f2f']},{id:'cott',n:'Buttercup Cottage in bricks',c:['#24504c','#2e3436','#f2c12e','#e9e2d0']},{id:'castle',n:'Castle with a moat',c:['#9aa3ab','#6f7a82','#3f6fa8']}];
+const MOTIFS=[{id:'skagen',n:'Skagen at sunset'},{id:'harbour',n:'Aarhus harbour'},{id:'meadow',n:'A buttercup meadow'},{id:'map',n:'Old map of Denmark'},{id:'cats',n:'Kittens in a basket'}];
+const wetBonus=()=>S.weather==='rain'||S.week>=38||S.week<=16?3:0;
+function lg(){return S.lego||(S.lego={kit:null,p:0,done:[]})}
+function jg(){return S.jig||(S.jig={mot:null,p:0,done:0,last:null})}
+function openKits(){card({t:'A new Lego kit',b:'<p>The toy shop in Aarhus has a shelf of kits. Each takes about three evenings to build, and the finished model goes on the bookcase.</p>',c:KITS.filter(k=>!lg().done.includes(k.id)).slice(0,4).map(k=>({l:k.n,n:'150 kr',kr:150,fn:()=>{lg().kit=k.id;lg().p=0;log(`Bought a Lego kit: ${k.n}. The bags are numbered.`)}})).concat([{l:'Not now'}])})}
+function legoSess(){act(1,0,()=>{const L=lg(),k=KITS.find(x=>x.id===L.kit),kids=nKids();L.p=Math.min(100,L.p+34+(kids?8:0));S.hygge+=5+(kids?3:0)+wetBonus();
+ if(L.p>=100){L.done.push(L.kit);L.kit=null;L.p=0;S.sc.lego=(S.sc.lego||0)+1;sfx('chime');log(`Finished the ${k.n}! It takes pride of place on the bookcase.`,'good')}
+ else log(pick([`Built bags ${Math.round(L.p/12)}–${Math.round(L.p/12)+2} of the ${k.n}${kids?' with a lot of help':''}.`,`An evening on the rug with the ${k.n}. One piece is missing — no, found it in the sofa.`,`${nKind('cat')?'A cat batted a brick under the stove. ':''}The ${k.n} is ${L.p}% done.`]))})}
+function openJig(){card({t:'A new jigsaw',b:'<p>A 1000-piece puzzle for the coffee table. Edges first, obviously. Takes about four sessions.</p>',c:MOTIFS.filter(m=>m.id!==jg().last).slice(0,4).map(m=>({l:m.n,n:'90 kr · 1000 pieces',kr:90,fn:()=>{jg().mot=m.id;jg().p=0;log(`Tipped out a new jigsaw: ${m.n}.`)}})).concat([{l:'Not now'}])})}
+function jigSess(){act(1,0,()=>{const J=jg(),m=MOTIFS.find(x=>x.id===J.mot);J.p=Math.min(100,J.p+25+(fam().people.length>1?5:0));S.hygge+=4+wetBonus()+(S.own.lamp?1:0);
+ if(J.p>=100){J.done++;J.last=J.mot;J.mot=null;J.p=0;S.sc.jig=(S.sc.jig||0)+1;sfx('chime');log(`Put in the last piece of ${m.n}. Nobody wants to break it up yet.`,'good')}
+ else log(pick([`Did the edges of ${m.n}.`,`An hour on ${m.n} — all the sky pieces look the same.`,`${m.n} is ${J.p}% done. Someone has hidden a piece in their pocket.`]))})}
+const SHOWS=['the weather forecast, then a gardening programme about pruning roses','an old Danish black-and-white comedy','a slow programme about a man building a barn by hand','the football — Denmark won, the whole havegang heard','a cosy crime series set in a seaside town','a baking competition; everyone now wants to make a kringle','a nature film about hedgehogs'];
+function watchTV(){act(1,0,()=>{S.hygge+=5+(S.own.sofa?2:0)+wetBonus();if(nKind('cat'))S.cj=clamp((S.cj??60)+2,0,100);log(`Watched ${pick(SHOWS)}${nKind('cat')?', with a cat on every lap':''}.`)})}
+function indoorTray(ac){const L=lg(),J=jg();
+ if(S.own.tv)ac('Watch TV','1 energy · cosy',()=>watchTV());
+ if(L.kit){const k=KITS.find(x=>x.id===L.kit);ac(`Build Lego: ${k.n}`,`1 energy · ${L.p}% done`,()=>legoSess())}else ac('Start a Lego kit','150 kr · choose a model',()=>openKits());
+ if(J.mot){const m=MOTIFS.find(x=>x.id===J.mot);ac(`Jigsaw: ${m.n}`,`1 energy · ${J.p}% done`,()=>jigSess())}else ac('Start a jigsaw','90 kr · 1000 pieces',()=>openJig())}
+/* drawing */
+function motifCol(id,u,v){switch(id){case'skagen':return v<.45?(v<.2?'#f2a65a':'#e8748a'):v<.7?'#3f6fa8':'#e8d6a0';case'harbour':return v<.35?'#9fd0e6':v<.62?['#e0662a','#f2c12e','#3f6fa8','#e9e2d0','#c0392b'][Math.floor(u*5)]:'#2f5a8a';
+ case'meadow':return v<.3?'#bfe3ef':((u*7+v*5)%1<.25?'#f6c629':'#6aa343');case'map':{const dx=u-.45,dy=v-.5;return dx*dx*1.6+dy*dy<.09||(u>.62&&u<.8&&v>.45&&v<.7)?'#cdbb7a':'#9fc3d8'}
+ case'cats':return v<.25?'#e9e2d0':Math.hypot(u-.35,v-.5)<.18?'#e08a3a':Math.hypot(u-.68,v-.52)<.17?'#9aa3ab':'#a0743e';default:return'#ccc'}}
+function drawJigsaw(){const J=jg(),id=J.mot||J.last;if(!id)return;const done=J.mot?J.p/100:1,x0=9.22,y0=6.7,w=.56,d=.66,z=.432,N=7;poly(tq(x0-.03,y0-.03,w+.06,d+.06,z),'#d9c9a8');seed(91);const order=[...Array(N*N).keys()].sort(()=>R()-.5),have=new Set(order.slice(0,Math.round(done*N*N)));
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const edge=i===0||j===0||i===N-1||j===N-1;if(!(have.has(i*N+j)||(J.mot&&edge&&done>.1)))continue;poly(tq(x0+i*w/N,y0+j*d/N,w/N,d/N,z+.002),motifCol(id,(i+.5)/N,(j+.5)/N))}
+ if(J.mot){for(let k=0;k<10;k++){const p=pj(rf(9.2,9.8),rf(7.42,7.62),z+.003);circ(p[0],p[1],.025,motifCol(id,R(),R()))}const b=pj(9.72,7.55,z);poly([[b[0]-.08,b[1]-.05],[b[0]+.07,b[1]-.05],[b[0]+.07,b[1]+.05],[b[0]-.08,b[1]+.05]],'#3f6fa8')}}
+function drawLegoBuild(){const L=lg();if(!L.kit)return;const k=KITS.find(x=>x.id===L.kit),x=10.3,y=6.72;poly(tq(x-.22,y-.16,.44,.32,.012),'#3f9a3c');seed(92);const n=Math.round(L.p/100*14)+2;
+ for(let i=0;i<n;i++){const lv=Math.floor(i/5),col=k.c[i%k.c.length];box(x-.18+(i%5)*.07,y-.06+(lv%2)*.04,.065,.08,.045,col,.012+lv*.045,{t:shd(col,.15)})}
+ for(let i=0;i<9;i++){const p=pj(x+rf(-.45,.45),y+rf(.18,.4),.01);ctx.fillStyle=k.c[i%k.c.length];ctx.fillRect(p[0]-.025,p[1]-.015,.05,.03)}}
+function drawLegoShelf(){const L=lg();L.done.slice(-2).forEach((id,i)=>{const k=KITS.find(x=>x.id===id),x=8.27,y=8.32+i*.27,z=.8;seed(93+i);
+ if(id==='mill'){box(x-.06,y-.06,.12,.12,.22,k.c[0],z);for(const a of[0,1.57]){const c=pj(x,y+.07,z+.25);line([c[0]-Math.cos(a)*.13,c[1]-Math.sin(a)*.13],[c[0]+Math.cos(a)*.13,c[1]+Math.sin(a)*.13],k.c[1],.03)}}
+ else if(id==='light'){for(let s=0;s<4;s++)box(x-.05,y-.05,.1,.1,.06,k.c[s%2],z+s*.06);box(x-.06,y-.06,.12,.12,.05,'#ffd36e',z+.24)}
+ else for(let s=0;s<3;s++)box(x-.09+s*.06,y-.05,.06,.1,.12+((s*7)%3)*.04,k.c[s%k.c.length],z,{t:shd(k.c[(s+1)%k.c.length],0)})})}
+function drawTV(){const x0=10.88,x1=11.5,y0=8.5,y1=9.02;box(x0,y0,x1-x0,y1-y0,.42,'#9a6a40',0,{t:'#a8774a'});line(pj(x0+.31,y1+.002,.05),pj(x0+.31,y1+.002,.38),'rgba(0,0,0,.25)',.012);
+ box(x0+.06,y0+.12,.5,.08,.36,'#1e1f22',.42,{t:'#2a2b2e'});const g=ctx.createLinearGradient(...pj(x0+.1,y0+.2,.8),...pj(x0+.52,y0+.2,.48));g.addColorStop(0,'#3a5a7a');g.addColorStop(1,'#1a2a3a');poly(fq(x0+.09,x0+.53,y0+.201,.46,.75),g);poly([pj(x0+.12,y0+.202,.72),pj(x0+.3,y0+.202,.72),pj(x0+.12,y0+.202,.55)],'rgba(255,255,255,.12)')}
 
 /* ---------- calendar & events ---------- */
 const CALN={14:'Standerhejsning — flag up, the season opens (Saturday 12:00)',17:'Fællesarbejde — Saturday 10–12, grill after',18:'Generalforsamling — annual general meeting',21:'Fællesarbejde — Wednesday 17–19',23:'Grundlovsdag — flag day',24:'Havevandring, and the præmiehave committee from HF Frydenlund',25:'Sankt Hans on the green',26:'Grøn container Friday–Sunday · Fællesarbejde Saturday',28:'Sommerfest and fællesspisning',29:'The havekonsulent judges the nominated præmiehaver',32:'Fællesarbejde — Saturday 10–12',33:'Havevandring — garden inspection',36:'Høstmarked — harvest market',37:'Fællesarbejde — Wednesday 17–19',43:'Grøn container Friday–Sunday · Fællesarbejde Saturday · Standernedtagning Sunday'};
@@ -1218,7 +1266,7 @@ function insideParts(){const o=S.own,P=[],A=(y,d)=>P.push({y,d}),IW='#eef0e8',k2
    const a=pj(x0,y1-.18,.6),b=pj(x1+.02,y1-.18,.56),c=pj(x1+.02,y1,.3),d=pj(x0,y1,.62);poly([a,b,[b[0],b[1]+.3],c,d],'#9cc0a8');for(let k=1;k<5;k++){const t=k/5;line([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],[d[0]+(c[0]-d[0])*t,d[1]+(c[1]-d[1])*t],'#e9e2d0',.02)}}});
  /* coffee table */
  A(7.7,()=>{seed(580);const tc=o.sofa?'#a8743e':'#9a7a58';for(const[a,b]of[[9.22,6.66],[9.78,6.66],[9.22,7.64],[9.78,7.64]])line(pj(a,b,0),pj(a,b,.38),shd(tc,-.25),.04);box(9.2,6.64,.6,1.02,.03,shd(tc,-.1),.12);box(9.16,6.6,.68,1.1,.05,tc,.38,{t:shd(tc,.1)});
-  for(let j=0;j<3;j++)box(9.28,6.75,.3,.42,.045,['#3f6fa8','#e9e2d0','#c9744f'][j],.43+j*.045);cyl(9.6,7.2,.045,.43,.52,'#f4f1e8','#5a3018');cyl(9.45,7.45,.045,.43,.52,'#3f6fa8','#5a3018');cyl(9.58,6.85,.05,.43,.47,'#c9a24a');cyl(9.58,6.85,.03,.47,.6,'#f6f2e6');{const f=pj(9.58,6.85,.63);ell(f[0],f[1],.014,.03,'#ffcf5a')}
+  if(jg().mot||jg().last){drawJigsaw();cyl(9.75,6.68,.045,.43,.52,'#f4f1e8','#5a3018')}else{for(let j=0;j<3;j++)box(9.28,6.75,.3,.42,.045,['#3f6fa8','#e9e2d0','#c9744f'][j],.43+j*.045);cyl(9.6,7.2,.045,.43,.52,'#f4f1e8','#5a3018');cyl(9.45,7.45,.045,.43,.52,'#3f6fa8','#5a3018');cyl(9.58,6.85,.05,.43,.47,'#c9a24a');cyl(9.58,6.85,.03,.47,.6,'#f6f2e6');{const f=pj(9.58,6.85,.63);ell(f[0],f[1],.014,.03,'#ffcf5a')}}
   if(o.books)for(let j=0;j<4;j++)box(9.25,7.2+j*.01,.25,.32,.03,['#7d9268','#d2a23a','#8a4a5a','#e9e2d0'][j],.14+j*.03)});
  /* wing armchair facing the sofa */
  if(o.armchair)A(8.38,()=>{const ac='#c58b3a',x0=10.1,x1=10.78,y0=7.68,y1=8.36;for(const[a,b]of[[x0+.06,y0+.06],[x1-.06,y0+.06],[x0+.06,y1-.06],[x1-.06,y1-.06]])line(pj(a,b,0),pj(a,b,.14),'#3a2a1e',.04);
@@ -1228,16 +1276,17 @@ function insideParts(){const o=S.own,P=[],A=(y,d)=>P.push({y,d}),IW='#eef0e8',k2
  /* low bookcase under the front-left window */
  A(9.05,()=>{const bc='#e9e5da',x0=8.12,x1=8.42,y0=8.2,y1=9.05;box(x0,y0,x1-x0,y1-y0,.8,bc,0,{t:'#b27c45',s:'#dcd8cc'});seed(590);
   for(const z of[.06,.42]){let y=y0+.04;while(y<y1-.08){const w=rf(.035,.07),h=rf(.24,.33);poly(rq(x1+.002,y,y+w,z,z+h),pickR(o.books?['#3f6fa8','#c9744f','#7d9268','#d2a23a','#8a4a5a','#e9e2d0','#2f4f6a','#b8243a']:['#c9b79a','#a99a8a','#d8c8aa']));y+=w+.006;if(!o.books&&y>y0+.4)break}}
-  line(pj(x1+.003,y0,.4),pj(x1+.003,y1,.4),'#d0ccc0',.02);if(o.plants){cyl(8.27,8.5,.07,.8,.92,'#c2683e');for(let j=0;j<8;j++){const p=pj(8.27+rf(-.12,.12),8.5+rf(-.1,.1),rf(.9,1.15));circ(p[0],p[1],.05,'#4f8a3a')}}});
+  line(pj(x1+.003,y0,.4),pj(x1+.003,y1,.4),'#d0ccc0',.02);if(o.plants){const py=lg().done.length?8.9:8.5;cyl(8.27,py,.07,.8,.92,'#c2683e');for(let j=0;j<8;j++){const p=pj(8.27+rf(-.12,.12),py+rf(-.1,.1),rf(.9,1.15));circ(p[0],p[1],.05,'#4f8a3a')}}drawLegoShelf()})
+ if(o.tv)A(9.03,drawTV);A(6.9,drawLegoBuild);;
  /* a big leafy plant in the front corner */
- if(o.plants)A(9.02,()=>{seed(600);cyl(11.2,8.82,.17,0,.38,'#e9e2d0','#5a3f26');for(let j=0;j<22;j++){const a=rf(0,6.28),r=rf(.05,.38),p=pj(11.2+Math.cos(a)*r,8.82+Math.sin(a)*r*.7,rf(.5,1.5));line(pj(11.2,8.82,.4),p,'#4a7a34',.012);ell(p[0],p[1],rf(.09,.14),rf(.05,.08),j%3?'#3f7a34':'#5a9a40')}});
+ if(o.plants)A(o.tv?5.95:9.02,()=>{seed(600);if(o.tv){ctx.save();ctx.translate(-1.25,-3.1)}cyl(11.2,8.82,.17,0,.38,'#e9e2d0','#5a3f26');for(let j=0;j<22;j++){const a=rf(0,6.28),r=rf(.05,.38),p=pj(11.2+Math.cos(a)*r,8.82+Math.sin(a)*r*.7,rf(.5,1.5));line(pj(11.2,8.82,.4),p,'#4a7a34',.012);ell(p[0],p[1],rf(.09,.14),rf(.05,.08),j%3?'#3f7a34':'#5a9a40')}if(o.tv)ctx.restore()});
  if(o.cattree)A(2.52,drawCatTreeIn);if(o.catbeds)A(5.01,drawCatBeds);
  A(HYB+.01,()=>{ctx.globalAlpha=.24;hUpperWalls();hUpperRight(false);ctx.globalAlpha=1});
  A(HYC+.01,()=>{ctx.globalAlpha=.24;hLowerWalls();ctx.globalAlpha=1;hPot()});
  A(HYC+.05,()=>{for(const[a,b,za,zb]of[[[HX0,HYB],[HXL,HYB],HUW,HUW],[[HX1,HYA],[HX1,HYB],HUW,HUW],[[HX1,HYB],[HX1,HYC],zl(HYB),zl(HYC)],[[HXL,HYC],[HX1,HYC],zl(HYC),zl(HYC)],[[HXL,HYB],[HXL,HYC],zl(HYB),zl(HYC)]])line(pj(a[0],a[1],za),pj(b[0],b[1],zb),'#1f3a37',.09)});
  return P}
 /* furniture the player shouldn't stand inside */
-const FURN=()=>{const o=S.own,F=[[3.65,1.85,.75,2.95],[5.75,2.3,.75,2.0],[8.45,2.55,2.1,1.45],[10.4,4.75,1.2,.7],[8.1,5.95,.8,2.05],[9.12,6.55,.75,1.2],[8.1,8.15,.35,.95]];if(o.stove)F.push([10.65,6.2,.9,1.45]);if(o.armchair)F.push([10.05,7.62,.8,.8]);if(o.plants)F.push([10.95,8.55,.5,.6]);if(o.cool)F.push([6.6,1.9,.85,.65]);return F};
+const FURN=()=>{const o=S.own,F=[[3.65,1.85,.75,2.95],[5.75,2.3,.75,2.0],[8.45,2.55,2.1,1.45],[10.4,4.75,1.2,.7],[8.1,5.95,.8,2.05],[9.12,6.55,.75,1.2],[8.1,8.15,.35,.95]];if(o.stove)F.push([10.65,6.2,.9,1.45]);if(o.armchair)F.push([10.05,7.62,.8,.8]);if(o.plants)F.push(o.tv?[9.7,5.5,.5,.5]:[10.95,8.55,.5,.6]);if(o.tv)F.push([10.85,8.45,.7,.65]);if(o.cool)F.push([6.6,1.9,.85,.65]);return F};
 function freeIn(x,y,d=0){if(d>3)return[x,y];for(const f of FURN())if(x>f[0]&&x<f[0]+f[2]&&y>f[1]&&y<f[1]+f[3]){const c=[[f[0]-.12,y],[f[0]+f[2]+.12,y],[x,f[1]-.12],[x,f[1]+f[3]+.12]].filter(p=>p[1]>2.0&&p[1]<9.1&&p[0]>3.85&&p[0]<11.4);c.sort((a,b)=>Math.hypot(a[0]-x,a[1]-y)-Math.hypot(b[0]-x,b[1]-y));if(c.length)return freeIn(c[0][0],c[0][1],d+1)}return[x,y]}
 
 function houseParts(){if(inside)return insideParts();return[{y:HYB,d:()=>{hUpperWalls();hUpperRight();hUpperRoof()}},{y:HYC,d:()=>{hLowerWalls();hPot();hLowerRoof()}}]}
@@ -1743,7 +1792,7 @@ function sfx(k){const C=AU.ctx;if(!C)return;const t=C.currentTime,d=AU.sx;
 function togMus(){auInit();AU.m=!AU.m;if(AU.mus)AU.mus.gain.setTargetAtTime(AU.m?.2:0,AU.ctx.currentTime,.3)}
 function togAmb(){auInit();AU.a=!AU.a;if(AU.amb)AU.amb.gain.setTargetAtTime(AU.a?.55:0,AU.ctx.currentTime,.3)}
 
-$('#bGfx').onclick=()=>openGfx();$('#bGoals').onclick=()=>openGoals();$('#tipOk').onclick=()=>showTip();$('#bPhoto').onclick=()=>photo(true);$('#pDone').onclick=()=>photo(false);$('#pCap').onclick=()=>capture();$('#pbar').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{DAYO=b.dataset.d==='live'?null:+b.dataset.d;photo(true)});$('#bKitchen').onclick=()=>openKitchen();$('#bShop').onclick=()=>openShop('Garden');$('#bBoard').onclick=()=>openBoard();$('#bJournal').onclick=()=>openJournal();$('#bEnd').onclick=()=>{auInit();endWeek()};
+$('#bGfx').onclick=()=>openGfx();$('#bGoals').onclick=()=>openGoals();$('#bHome').onclick=()=>openFamily(false);$('#tipOk').onclick=()=>showTip();$('#bPhoto').onclick=()=>photo(true);$('#pDone').onclick=()=>photo(false);$('#pCap').onclick=()=>capture();$('#pbar').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{DAYO=b.dataset.d==='live'?null:+b.dataset.d;photo(true)});$('#bKitchen').onclick=()=>openKitchen();$('#bShop').onclick=()=>openShop('Garden');$('#bBoard').onclick=()=>openBoard();$('#bJournal').onclick=()=>openJournal();$('#bEnd').onclick=()=>{auInit();endWeek()};
 modal.addEventListener('click',e=>{if(e.target===modal&&!cardOpen&&!$('#tn'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on')&&!cardOpen)closeModal()});
 
