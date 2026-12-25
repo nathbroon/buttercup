@@ -1,0 +1,26 @@
+{
+  "name": "Buttercup Cottage",
+  "short_name": "Buttercup",
+  "description": "A cosy game about a little kolonihavehus in a Danish haveforening: grow, harvest, preserve, keep the hedges in check and stay friends with the neighbours.",
+  "id": "/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f3b29",
+  "theme_color": "#1f3b29",
+  "lang": "en",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "screenshots": [
+    {"src": "screenshots/desktop-garden.jpg", "sizes": "1920x1200", "type": "image/jpeg", "form_factor": "wide", "label": "The garden in June"},
+    {"src": "screenshots/desktop-cottage.jpg", "sizes": "1920x1200", "type": "image/jpeg", "form_factor": "wide", "label": "Inside the cottage"},
+    {"src": "screenshots/phone-garden.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Playing on a phone"}
+  ]
+}
