@@ -317,7 +317,7 @@ const TIPS={
  energy:'Out of energy — press End week to rest. Extra adults in your household give you more energy each week.',
  nature:'Nature rises with ponds, wild corners, hedgehog houses and no chemical sprays. It brings more fruit and free pest control.',
  winter:'Over winter you can order seeds for next spring and pick one winter project for the cottage.',
- waste:'Mowing, trimming, pruning and raking build up a garden-waste heap behind the outhouse. Compost the soft stuff, barrow the rest to the green containers in uge 26 and 43, or take a trailer to the genbrugsstation. Burning is banned.'};
+ waste:'Mowing, trimming, pruning and raking build up a garden-waste heap by the compost bin. Compost the soft stuff, barrow the rest to the green containers in uge 26 and 43, or take a trailer to the genbrugsstation. Burning is banned.'};
 const TQ=[];let tipOn=false;
 function tip(id){if(!id||GX.tips===0)return;S.tipsSeen=S.tipsSeen||{};if(S.tipsSeen[id])return;S.tipsSeen[id]=1;save();TQ.push(id);if(!tipOn)showTip()}
 function showTip(){const id=TQ.shift(),el=$('#tip');if(!id){tipOn=false;el.classList.remove('on');return}tipOn=true;const tx=TIPS[id];el.querySelector('p').textContent=typeof tx==='function'?tx():tx;el.classList.add('on')}
@@ -477,7 +477,7 @@ function tray(id){
  else if(id==='outhouse'){t='The outhouse';s=`Little toilet and sink · ${Math.round(S.loo)}% clean`;ac('Scrub the loo','1 energy',()=>act(1,0,()=>{S.loo=100;log('The outhouse sparkles. Nobody will thank you.')}));waterTray(ac)}
  else if(id==='grass'||id==='path'){t='The lawn';s=`Grass about ${Math.round(2+S.grass*2)} cm${S.grass>5?' — buttercups everywhere, the board will notice':S.grass<1.5?' — neat stripes':''}${S.leaves>5?' · leaves to rake':''}${S.own.robot?' · robot mower on duty':''}`;
   ac('Mow the lawn',mowCost()+' energy',()=>act(mowCost(),0,mow),{pri:1});
-  if(S.leaves>3)ac('Rake the leaves','1 energy',()=>act(1,0,()=>{S.leaves=0;S.weeds-=5;gwAdd(1,0);log('Raked the leaves into a heap behind the outhouse.')}));
+  if(S.leaves>3)ac('Rake the leaves','1 energy',()=>act(1,0,()=>{S.leaves=0;S.weeds-=5;gwAdd(1,0);log('Raked the leaves into a heap by the compost bin.')}));
   ac('Lie in the grass','1 energy · hygge',()=>act(1,0,()=>{S.hygge+=S.grass>4?9:5;log(S.grass>4?'Lay among the buttercups watching clouds over Aarhus Bay.':'Lay on the lawn and listened to the bees.')}))}
  else if(id.startsWith('hedge')){const k=id.slice(5),h=Math.round(S.hedge[k]);t=`The ${hs[k]} hedge`;s=`${(h/100).toFixed(2)} m · limit ${(S.hedgeLimit/100).toFixed(2)} m · ${k==='F'?'faces the havegang · cut before 1 July'+(S.sf.tF1?' ✓':'')+' and 1 October'+(S.sf.tF2?' ✓':''):'shared with '+NB[k].n+(S.week>=31&&S.week<=35?' · August is the kind time to trim':'')}${h>S.hedgeLimit?' · too tall!':''}`;
   ac('Trim this side',trimCost()+' energy',()=>act(trimCost(),0,()=>{trim(k);log(`Trimmed the ${hs[k]} hedge to ${(S.hedge[k]/100).toFixed(2)} m.`)}),{pri:h>S.hedgeLimit-8});
@@ -524,7 +524,7 @@ function tray(id){
   if(nKind('dog'))ac(nKind('dog')>1?'Walk the dogs':'Walk '+fam().pets.find(p=>p.kind==='dog').name,'1 energy · along the havegang',()=>act(1,0,()=>{S.dogWalked=true;S.hygge+=5;S.standing+=1;const k=pick(['L','R','B']);rel(k,2);log(`Walked ${fam().pets.filter(p=>p.kind==='dog').map(p=>p.name).join(' and ')} on the lead along the havegang and stopped to chat with ${NB[k].s}.`)}),{pri:1});
   ac('Read the notice board','At the clubhouse',()=>openBoard(),{pri:!nKind('dog')});ac('Pop to the købmand','Sugar and flour',()=>openShop('Pantry'))}
  else if(id==='catio'||id==='cats'){const v=Math.round(S.cj??60);t=id==='catio'?'The catio':nKind('cat')>1?'The cats':catNames()||'Cats';s=nKind('cat')?`${catNames()} · ${cjWord(v)} (${v}%)${id==='catio'?' · shelves, hammock, cat tree and a flap into the living room':S.own.catio?' · they have the catio':''}${S.own.bells?' · bell collars':''}`:'Empty for now — add a cat on the household screen';catTray(ac)}
- else if(id==='gw'){const g=gw();t='Garden-waste heap';s=`${gwWord()} behind the outhouse · ${Math.round(g.s)} soft, ${Math.round(g.w)} woody · ${contOn()?'the green container is out now':'next green container '+nextCont()}`;gwTray(ac)}
+ else if(id==='gw'){const g=gw();t='Garden-waste heap';s=`${gwWord()} by the compost bin · ${Math.round(g.s)} soft, ${Math.round(g.w)} woody · ${contOn()?'the green container is out now':'next green container '+nextCont()}`;gwTray(ac)}
  else if(id==='cont'){t='Grøn container';s=`On the p-plads until ${GWD[S.week][1]} · ${Math.round(100-S.cont.space)}% full · garden waste only · your heap: ${gwWord()}`;gwTray(ac)}
  else if(id==='pizza'){t='Pizza oven';s='Wood-fired, terracotta dome';ac('Bake in the oven','Kitchen',()=>openKitchen(),{pri:1})}
  else if(id==='range'){t='Outdoor range';s='Grill and two burners';ac('Cook outdoors','Kitchen',()=>openKitchen(),{pri:1})}
@@ -629,7 +629,7 @@ function gwWord(n=gwT()){n=Math.round(n);return n<1?'hardly anything':n+' barrow
 function contOn(){return !!(S.cont&&S.cont.wk===S.week&&S.cont.yr===S.year)}
 function nextCont(){const w=GWW.find(x=>x>S.week);return w?`uge ${w} (${GWD[w][0]}–${GWD[w][1]})`:'uge 26 next year'}
 function contCard(){S.cont={wk:S.week,yr:S.year,space:100,trips:0};const d=GWD[S.week],oct=S.week===43;
- return{t:'Grøn container',b:`<p>The green containers have come: three big skips on the p-pladser, one of them just along the havegang from your gate. They stand from <b>${d[0]} to ${d[1]}</b>, and it’s the only chance ${oct?'until next June':'before October'} to get rid of garden waste without a trip to the genbrugsstation.</p><p>You have <b>${gwWord()}</b> in your heap behind the outhouse.</p><p class="small">The board asks: throw it well in so there’s room for everyone, rake up anything that lands outside, and take your sacks home. They fill up fast, so go early.</p>`,
+ return{t:'Grøn container',b:`<p>The green containers have come: three big skips on the p-pladser, one of them just along the havegang from your gate. They stand from <b>${d[0]} to ${d[1]}</b>, and it’s the only chance ${oct?'until next June':'before October'} to get rid of garden waste without a trip to the genbrugsstation.</p><p>You have <b>${gwWord()}</b> in your heap by the compost bin.</p><p class="small">The board asks: throw it well in so there’s room for everyone, rake up anything that lands outside, and take your sacks home. They fill up fast, so go early.</p>`,
   c:[{l:'Fetch the wheelbarrow',fn:()=>{setTimeout(()=>{sel='gw';ui()},50)}},{l:'Later this week'}]}}
 function contTrip(){if(!contOn()||S.cont.space<=0){toast('The containers are full.');return}const g=gw(),tot=g.s+g.w;if(tot<.5){toast('Your heap is empty.');return}
  act(1,0,()=>{const c=S.cont,cap=Math.min(tot,S.own.barrow2?7:4),fs=g.s*cap/tot;g.s=Math.max(0,g.s-fs);g.w=Math.max(0,g.w-(cap-fs));c.trips++;c.space-=cap*3+rr2(8,15);S.sc.gw=(S.sc.gw||0)+cap;
@@ -654,8 +654,8 @@ function gwTray(ac){const g=gw(),n=gwT();
  if(n>=1){if(S.nb.R>=60)ac('Borrow Lars’s trailer to the genbrugsstation','2 energy · clears it all',()=>gwTrailer(true));
   ac('Hire a trailer to the genbrugsstation','2 energy · 175 kr · clears it all',()=>gwTrailer(false));
   if(g.s>=1)ac('Sneak a sack into the waste shed','Free · not allowed',()=>act(0,0,()=>{g.s=Math.max(0,g.s-2);if(rnd()<.45){remark('garden waste in the skraldeskur');log('A board member saw you stuff clippings into the restaffald at the skraldeskur.','bad')}else log('You slipped a sack of clippings into the restaffald at the skraldeskur. It doesn’t feel great.')}))}}
-/* drawing: the heap behind the outhouse, and the skip on the havegang */
-function drawGW(){const g=gw(),n=gwT();if(n<.3)return;const k=Math.min(1,n/12),cx=1.75,cy=5.8,rx=.4+.5*k,ry=.3+.38*k,h=.15+.85*k,fs=g.s/n;seed(77);
+/* drawing: the heap by the compost bin, and the skip on the havegang */
+function drawGW(){const g=gw(),n=gwT();if(n<.3)return;const k=Math.min(1,n/12),cx=8.5,cy=20.85,rx=.35+.42*k,ry=.26+.3*k,h=.15+.85*k,fs=g.s/n;seed(77);
  ell(cx,cy+.02,rx*1.05,ry*1.05,'rgba(60,45,25,.45)');for(let j=0;j<=8;j++){const z=h*j/8,f=Math.sqrt(1-j/8.6),q=pj(cx,cy,z);ell(q[0],q[1],rx*f,ry*f,j%2?(fs>.5?'#8a9a4a':'#3d6634'):(fs>.5?'#7d8c42':'#335a2e'))}
  const N=Math.round((60+n*14)*DET());for(let i=0;i<N;i++){const a=R()*6.283,r=Math.sqrt(R()),x=cx+Math.cos(a)*rx*r,y=cy+Math.sin(a)*ry*r,z=h*(1-r*r)*(.55+R()*.45),p=pj(x,y,z),soft=R()<fs;
   circ(p[0],p[1],.045+R()*.05,soft?['#9cb556','#b3bd62','#a8925a','#c4ab6c'][i%4]:['#3f7238','#4d803d','#5b8b43'][i%3])}
@@ -707,7 +707,7 @@ function jobs(){const J=[],o=S.own,add=j=>{if(j)J.push(j)};
  if(S.weather!=='rain'&&S.beds.some(b=>b.crop&&!b.dead&&b.water<=0))add(jobFrom('bed0',/^Water/,'Thirsty beds',6,null));
  if(S.weeds>45)add(jobFrom('bed0',/^Weed/,`Weeds at ${Math.round(S.weeds)}%`,S.weeds>70?7:4,null));
  if(S.clean<55){const k=S.clean<35?'floors':'tidy',c=CLEAN[k];J.push({id:'house',l:c.l,place:'The cottage',why:`Tidiness ${Math.round(S.clean)}%`,u:S.clean<35?7:3,e:c.e,fn:()=>cleanTask(k),pick:false,at:[7.6,2.6]})}
- if(gwT()>6)add(contOn()?jobFrom('gw',/green container/,'The container is out now',7,[1.75,5.8]):jobFrom('gw',/compost|trailer/i,`${gwWord()} in the heap`,gwT()>10?6:3,[1.75,5.8]));
+ if(gwT()>6)add(contOn()?jobFrom('gw',/green container/,'The container is out now',7,[8.5,20.85]):jobFrom('gw',/compost|trailer/i,`${gwWord()} in the heap`,gwT()>10?6:3,[8.5,20.85]));
  if(S.week>=41&&S.water!=='off')add(jobFrom('outhouse',/^Close the water/,'Before the frost',S.week>=42?9:4,[1.8,3.5]));
  return J.sort((a,b)=>b.u-a.u)}
 function doLot(){let n=0,used=0,guard=0;const done=new Set();while(guard++<14){const j=jobs().find(j=>!j.pick&&!done.has(j.id+j.l)&&j.e<=S.energy&&j.e>0);if(!j)break;done.add(j.id+j.l);const e0=S.energy;j.fn();if(S.energy<e0){n++;used+=e0-S.energy}if(document.querySelector('#modal.on'))break}
@@ -923,7 +923,7 @@ function weekly(){const cards=[];const w=S.week;
  if(w===41&&S.water!=='off')cards.push({t:'Before the frost',b:'<p>From the board’s newsletter: <i>remember to close the water at your meter well before the season ends.</i> Heater off, both taps closed, vent screws open, every tap open, and the thermal lid back on properly. A frozen meter is replaced at the member’s expense.</p><p class="small">Tap the outhouse to do it, any time from now.</p>',c:[{l:'Noted'}]});
  {const g=gw();if(S.own.compost&&g.s>0)g.s-=Math.min(g.s,1);g.s*=.92;
   if(S.sf.heapDue&&w>=S.sf.heapDue){if(gwT()>10)remark('garden-waste heap not cleared');S.sf.heapDue=0}
-  if(gwT()>13&&!S.sf.heapMoan){S.sf.heapMoan=1;cards.push({t:'That heap',b:`<p>Birthe has been looking over the hedge at the heap behind your outhouse. "${gwWord()}, I make it. You do know it brings rats? And in August, the smell…"</p>`,c:[{l:'Promise to clear it within two weeks',fn:()=>{S.sf.heapDue=w+2;rel('L',2)}},{l:'It’s a brash pile, for the hedgehogs',fn:()=>{if(g.w>g.s&&g.w<=10){S.bio+=1;return out('Fair enough','<p>"Hm. Well, Inge says the hedgehogs like it." Birthe lets it go.</p>')}rel('L',-6);if(rnd()<.5)remark('garden-waste heap');return out('Not convinced','<p>"That isn’t a brash pile, that’s a compost mountain."</p>')}}]})}
+  if(gwT()>13&&!S.sf.heapMoan){S.sf.heapMoan=1;cards.push({t:'That heap',b:`<p>Birthe has been looking over the hedge at the heap by your compost bin. "${gwWord()}, I make it. You do know it brings rats? And in August, the smell…"</p>`,c:[{l:'Promise to clear it within two weeks',fn:()=>{S.sf.heapDue=w+2;rel('L',2)}},{l:'It’s a brash pile, for the hedgehogs',fn:()=>{if(g.w>g.s&&g.w<=10){S.bio+=1;return out('Fair enough','<p>"Hm. Well, Inge says the hedgehogs like it." Birthe lets it go.</p>')}rel('L',-6);if(rnd()<.5)remark('garden-waste heap');return out('Not convinced','<p>"That isn’t a brash pile, that’s a compost mountain."</p>')}}]})}
   if(g.s>6&&!S.sf.rats&&rnd()<.35){S.sf.rats=1;cards.push({t:'Rotter',b:'<p>A rat shot out of your clippings heap and into the hedge. The forening’s rule: rat sightings must be reported to Aarhus Kommune, which deals with them free of charge. Someone has to be at the garden when the pest controller calls.</p>',c:[{l:'Report it and wait in for him',n:'1 energy',e:1,fn:()=>{S.sf.rats=2;S.standing+=2;rel('L',2);return out('Reported','<p>The pest controller comes on Tuesday, puts boxes in two corners and advises a lid on the compost and fewer clippings lying about.</p>')}},{l:'Ignore it',fn:()=>{if(rnd()<.5){rel('L',-6);rel('B',-4);remark('rats not reported');return out('They noticed','<p>Birthe saw two more by her terrace and reported it herself — along with where they came from.</p>')}}}]})}}
  stories(w).forEach(x=>cards.push(x));sowPlan();
  const c=CAL[w];if(c){const r=c();if(r){cards.push(r);bell()}}else if(rnd()<.55){const ok=EV.filter(e=>e.w());if(ok.length)cards.push(pick(ok).f())}
@@ -1446,7 +1446,7 @@ function objs(){const o=[],ow=S.own,A=(y,d,sh)=>o.push({y,d,sh});const hL=S.hedg
  A(6.9,drawPatio,()=>{if(ow.pergola)shBox(11.8,2.2,3.2,4,2.4,.1)});
  if(ow.pizza)A(8.0,drawPizza,()=>shBox(11.9,7.0,1.1,1,1.4));if(ow.range)A(6.95,drawRange,()=>shBox(5.2,6.3,1.1,.65,.9));
  if(ow.hive)A(15.7,drawHive,()=>shBox(1.3,15.1,.7,.6,1.1));if(ow.compost)A(21.6,drawCompost,()=>shBox(6.6,20.6,1,1,.7));if(ow.barrel)A(14,drawBarrel,()=>shDisc(6.3,13.9,.33,1,.2));
- A(6.4,drawGW,()=>{const n=gwT();if(n>=.3)shDisc(1.75,5.8,.3+.4*Math.min(1,n/14),.4,.18)});A(26.06,drawSkip);if(ow.sign)A(25.03,drawPlotSign);if(ow.catio){A(CY0+.02,()=>drawCatio(true),()=>poly([pj(CX0,CY0,0),pj(CX1,CY0,0),pj(CX1+CTH*SX,CY1-CTH*SY,0),pj(CX0+CTH*SX,CY1-CTH*SY,0)],'rgba(0,0,0,.25)'));A(CY1+.01,()=>drawCatio(false))}if(ow.catgrass)A(CY1+.45,drawCatGrass);if(ow.pond)A(19.45,drawPond);if(ow.wild)A(15.0,drawWild);if(ow.hotel)A(9.32,drawHotel,()=>shBox(1.1,9,.6,.32,1.3,.15));if(ow.hhouse)A(23.6,drawHHouse);if(ow.bath)A(10.35,drawBath,()=>shDisc(10.9,10.3,.3,.8,.15));if(ow.logs)A(15.9,drawLogs);if(ow.nettles)A(24,drawNettles);
+ A(21.4,drawGW,()=>{const n=gwT();if(n>=.3)shDisc(8.5,20.85,.3+.4*Math.min(1,n/14),.4,.18)});A(26.06,drawSkip);if(ow.sign)A(25.03,drawPlotSign);if(ow.catio){A(CY0+.02,()=>drawCatio(true),()=>poly([pj(CX0,CY0,0),pj(CX1,CY0,0),pj(CX1+CTH*SX,CY1-CTH*SY,0),pj(CX0+CTH*SX,CY1-CTH*SY,0)],'rgba(0,0,0,.25)'));A(CY1+.01,()=>drawCatio(false))}if(ow.catgrass)A(CY1+.45,drawCatGrass);if(ow.pond)A(19.45,drawPond);if(ow.wild)A(15.0,drawWild);if(ow.hotel)A(9.32,drawHotel,()=>shBox(1.1,9,.6,.32,1.3,.15));if(ow.hhouse)A(23.6,drawHHouse);if(ow.bath)A(10.35,drawBath,()=>shDisc(10.9,10.3,.3,.8,.15));if(ow.logs)A(15.9,drawLogs);if(ow.nettles)A(24,drawNettles);
  if(ow.frame)A(17.1,()=>{box(4.1,16.2,1.4,.9,.35,'#9a6a3b');poly(P3([[4.1,16.2,.55],[5.5,16.2,.55],[5.5,17.1,.35],[4.1,17.1,.35]]),'rgba(215,240,250,.55)','#fff',.03);seed(31);for(let i=0;i<6;i++){const p=pj(4.3+i*.2,16.6,.38);circ(p[0],p[1],.07,'#6aa64a')}},()=>shBox(4.1,16.2,1.4,.9,.5,.15));
  if(ow.flag)A(23.4,drawFlagpole,()=>line([7.1,23.4],[7.1+6.2*SX,23.4+6.2*SY],'rgba(16,36,20,.18)',.08));if(ow.hammock)A(12.4,drawHammock);
  return o}
@@ -1499,7 +1499,7 @@ function pill(x,y,t,bg='rgba(255,253,246,.94)',fg='#1d2a20'){ctx.save();ctx.setT
 
 function zones(){const z=[],o=S.own;if(inside)z.push({id:'kitchen',r:[3.6,1.8,2.9,3.05]},{id:'dining',r:[6.5,1.8,5.1,3.05]},{id:'living',r:[8,4.85,3.6,4.4]});
  if(o.pizza)z.push({id:'pizza',r:[11.6,6.0,1.5,2.1]});if(o.range)z.push({id:'range',r:[4.9,5.7,1.5,1.4]});if(o.catio&&!inside)z.push({id:'catio',r:[CX0-.1,CY0-.3,CX1-CX0+.2,CY1-CY0+.4]});if(o.hive)z.push({id:'hive',r:[1,14.4,1.2,1.4]});if(o.flag)z.push({id:'flag',r:[5.6,19.4,2.2,4.3]});
- if(gwT()>=.3)z.push({id:'gw',r:[.95,5.05,1.65,1.45]});if(contOn())z.push({id:'cont',r:[3.1,24.4,3.4,1.9]});z.push({id:'gate',r:[13,23.2,2.1,2]},{id:'gate',r:[VX0,25.1,W,2.4]});
+ if(gwT()>=.3)z.push({id:'gw',r:[7.8,19.75,1.9,2.0]});if(contOn())z.push({id:'cont',r:[3.1,24.4,3.4,1.9]});z.push({id:'gate',r:[13,23.2,2.1,2]},{id:'gate',r:[VX0,25.1,W,2.4]});
  for(const k in S.trees){const c=canopyC(k);z.push({id:k,c:[c[0],c[1],S.trees[k].r*.92]})}
  z.push({id:'gh',r:[4,9.6,2.1,3.9]},{id:'outhouse',r:[.4,.7,2.4,4.1]},{id:'house',r:[2.9,.2,8.9,9.2]},{id:'patio',r:[11.6,.8,3.5,5.6]});
  BEDS.forEach((b,i)=>z.push({id:'bed'+i,r:[b[0]-.15,b[1]-.3,b[2]+.2,b[3]+.35]}));
