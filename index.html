@@ -395,7 +395,7 @@ function openWinter(){const done=(S.goals||[]).filter(g=>g.done).length,plan=S.p
   sheet.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{col=b.dataset.hc;draw()});
   $('#wGo').onclick=()=>{S.kr-=cost;S.plan=plan.slice();if(proj==='paint'){S.houseCol=col;S.hygge+=5;log('Repainted the cottage over the winter.','good')}if(proj==='roof'){S.moss=.15;log('New roofing felt went on in February. Not a drop of rain gets in.','good')}if(proj==='prune')S.winterPrune=1;if(proj==='frame'){S.own.frame=true;log('Built a cold frame from old windows.','good')}
    modal.classList.remove('on');newYear()}};draw()}
-function newYear(){S.year++;S.week=14;S.remarks=0;S.sf={};S.shade=false;S.flagUp=false;S.honey=false;for(const k in S.hedge)S.hedge[k]+=8;S.grass=3;S.weeds=40;S.clean-=25;S.loo-=25;S.leaves=0;S.fw=0;S.water='on';S.cont=null;if(S.gw)S.gw.s*=.4;S.moss=Math.min(1.6,(S.moss??1)+.2);
+function newYear(){S.year++;S.week=14;S.remarks=0;if(S.warnings>0){S.warnings--;log('A quiet winter: the board has struck one written warning from your record.','good')}S.sf={};S.shade=false;S.flagUp=false;S.honey=false;for(const k in S.hedge)S.hedge[k]+=8;S.grass=3;S.weeds=40;S.clean-=25;S.loo-=25;S.leaves=0;S.fw=0;S.water='on';S.cont=null;if(S.gw)S.gw.s*=.4;S.moss=Math.min(1.6,(S.moss??1)+.2);
  S.beds.forEach(b=>Object.assign(b,{crop:null,g:0,dead:false,ripeFor:0}));if(S.gh.lvl<3)Object.assign(S.gh,{crop:null,g:0,dead:false,ripeFor:0});
  for(const k in S.trees){const t=S.trees[k];t.fruit=0;t.fallen=0;t.pruned=!!S.winterPrune;t.r+=S.winterPrune?-.05:.04}S.trees.pl.over+=S.winterPrune?0:.15;S.energy=8;S.dishes={};newGoals();sowPlan();
  log(`— Year ${S.year} begins. Spring at Buttercup Cottage.`,'good');after();const c=CAL[14]();if(c)card(c)}
@@ -433,7 +433,7 @@ function gardenSounds(now){const w=S.week,n=NIGHT;
 
 /* ---------- state ---------- */
 let S;
-function newGame(){return{year:1,week:14,energy:8,kr:2500,standing:50,hygge:55,warnings:0,remarks:0,
+function newGame(){return{sc:{host:0,jars:0,harvest:0,gifts:0,insp:0,show:0,sold:0,buys:0,chem:0},year:1,week:14,energy:8,kr:2500,standing:50,hygge:55,warnings:0,remarks:0,
  grass:3.5,hedge:{L:148,R:154,B:145,F:150},hedgeLimit:160,hl16:1,cj:60,gw:{s:1,w:1.5},fw:0,water:'on',clean:60,loo:55,weeds:30,leaves:0,flowers:1,flagUp:false,weather:'sun',shade:false,
  beds:BEDS.map(()=>({crop:null,g:0,water:1,ripeFor:0,soil:55,last:null})),gh:{lvl:1,crop:null,g:0,water:1,ripeFor:0,soil:60,last:null},bio:40,chemT:0,fertT:0,mulch:0,
  trees:{im:{r:2.8,fruit:0,fallen:0,pruned:false,yr:0},sa:{r:1.4,fruit:0,fallen:0,pruned:false,yr:0},pl:{r:1.8,fruit:0,fallen:0,pruned:false,yr:0,over:.35}},
@@ -448,7 +448,7 @@ let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 const add=(o,k,n=1)=>{o[k]=(o[k]||0)+n;if(o[k]<=0)delete o[k]};
 const cnt=o=>Object.values(o).reduce((a,b)=>a+b,0);
 function remark(why){tip('remark');if(S.mode==='hygge'){S.standing-=2;log('Påtale (remark) from the board: '+why,'bad');return}S.remarks++;S.standing-=3;log('Påtale (remark) from the board: '+why,'bad');if(S.remarks>=3){S.remarks=0;warn('three remarks this season')}}
-function warn(why){S.warnings++;S.standing-=8;log('Written warning (advarsel): '+why,'bad');sfx('bad')}
+function warn(why){if(S.mode==='hygge'){S.standing-=4;log('The board is disappointed: '+why+'. (Hygge mode — no written warnings.)','bad');return}S.warnings++;S.standing-=8;log('Written warning (advarsel): '+why,'bad');sfx('bad')}
 function rel(k,n){S.nb[k]=clamp(S.nb[k]+n,0,100)}
 function relWord(v){return v>=80?'Firm friends':v>=60?'Friendly':v>=40?'Cordial':v>=25?'Frosty':'Barely speaking'}
 function treeR(k){return S.trees[k]?S.trees[k].r:0}
@@ -462,7 +462,7 @@ function cap(){return S.own.teak?8:4}
 
 /* ---------- actions ---------- */
 function act(e,kr,fn){if(S.over)return;if(S.energy<e){toast('Too tired — end the week to rest.');return}if(S.kr<kr){toast('Not enough kroner.');return}S.energy-=e;S.kr-=kr;fn();after()}
-function after(){dirty=true;S.standing=clamp(Math.round(S.standing),0,100);S.hygge=clamp(Math.round(S.hygge),0,100);S.clean=clamp(S.clean,0,100);S.loo=clamp(S.loo,0,100);S.weeds=clamp(S.weeds,0,100);
+function after(){dirty=true;if(!S.sc)S.sc={host:0,jars:0,harvest:0,gifts:0,insp:0,show:0,sold:0,buys:0,chem:0};S.standing=clamp(Math.round(S.standing),0,100);S.hygge=clamp(Math.round(S.hygge),0,100);S.clean=clamp(S.clean,0,100);S.loo=clamp(S.loo,0,100);S.weeds=clamp(S.weeds,0,100);
  if(S.mode==='hygge'){S.standing=Math.max(5,S.standing);S.warnings=Math.min(S.warnings,2)}checkGoals();if(S.energy<=0&&S.started)tip('energy');
  if(!S.over&&S.mode!=='hygge'&&(S.warnings>=3||S.standing<=0))evict();save();ui()}
 
@@ -583,7 +583,8 @@ function closeModal(){modal.classList.remove('on');if(Q.length)nextCard()}
 const Q=[];let cardOpen=false;
 function card(c){Q.push(c);if(!cardOpen)nextCard()}
 function nextCard(){const c=Q.shift();if(!c){cardOpen=false;modal.classList.remove('on');ui();return}cardOpen=true;const ch=c.c||[{l:'Lovely'}];
- openModal(`<p class="k">${c.k||`Uge ${S.week} · ${MONTH(S.week)}`}</p><h2>${c.t}</h2><div class="body">${c.b}</div><div class="ch">${ch.map((x,i)=>`<button class="btn ${i===0?'pri':''}" data-i="${i}" ${x.dis?'disabled':''}>${esc(x.l)}${x.n?`<small>${esc(x.n)}</small>`:''}</button>`).join('')}</div>`,false);
+ openModal(`<p class="k">${c.k||`Uge ${S.week} · ${MONTH(S.week)}`}</p><h2>${c.t}</h2><div class="body">${c.b}</div><div class="ch">${ch.map((x,i)=>`<button class="btn ${i===0?'pri':''}" data-i="${i}" ${x.dis||(x.e||0)>S.energy||(x.kr||0)>S.kr?'disabled':''}>${esc(x.l)}${x.n||(x.e||0)>S.energy||(x.kr||0)>S.kr?`<small>${esc(x.n||'')}${(x.e||0)>S.energy?' · not enough energy':(x.kr||0)>S.kr?' · not enough kroner':''}</small>`:''}</button>`).join('')}</div>`,false);
+ if(![...sheet.querySelectorAll('[data-i]')].some(b=>!b.disabled)){const l=[...sheet.querySelectorAll('[data-i]')].pop();if(l){l.disabled=false;ch[+l.dataset.i]={l:l.textContent.split('·')[0],fn:null}}}
  sheet.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=ch[+b.dataset.i];if((x.e||0)>S.energy){toast('Not enough energy');return}if((x.kr||0)>S.kr){toast('Not enough kroner');return}S.energy-=x.e||0;S.kr-=x.kr||0;const r=x.fn&&x.fn();after();if(r&&r.t)Q.unshift(r);nextCard()})}
 const out=(t,b)=>({t,b,c:[{l:'Carry on'}]});
 
@@ -1031,7 +1032,7 @@ function weekly(){const cards=[];const w=S.week;
   if(gwT()>13&&!S.sf.heapMoan){S.sf.heapMoan=1;cards.push({t:'That heap',b:`<p>Birthe has been looking over the hedge at the heap by your compost bin. "${gwWord()}, I make it. You do know it brings rats? And in August, the smell…"</p>`,c:[{l:'Promise to clear it within two weeks',fn:()=>{S.sf.heapDue=w+2;rel('L',2)}},{l:'It’s a brash pile, for the hedgehogs',fn:()=>{if(g.w>g.s&&g.w<=10){S.bio+=1;return out('Fair enough','<p>"Hm. Well, Inge says the hedgehogs like it." Birthe lets it go.</p>')}rel('L',-6);if(rnd()<.5)remark('garden-waste heap');return out('Not convinced','<p>"That isn’t a brash pile, that’s a compost mountain."</p>')}}]})}
   if(g.s>6&&!S.sf.rats&&rnd()<.35){S.sf.rats=1;cards.push({t:'Rotter',b:'<p>A rat shot out of your clippings heap and into the hedge. The forening’s rule: rat sightings must be reported to Aarhus Kommune, which deals with them free of charge. Someone has to be at the garden when the pest controller calls.</p>',c:[{l:'Report it and wait in for him',n:'1 energy',e:1,fn:()=>{S.sf.rats=2;S.standing+=2;rel('L',2);return out('Reported','<p>The pest controller comes on Tuesday, puts boxes in two corners and advises a lid on the compost and fewer clippings lying about.</p>')}},{l:'Ignore it',fn:()=>{if(rnd()<.5){rel('L',-6);rel('B',-4);remark('rats not reported');return out('They noticed','<p>Birthe saw two more by her terrace and reported it herself — along with where they came from.</p>')}}}]})}}
  stories(w).forEach(x=>cards.push(x));sowPlan();
- const c=CAL[w];if(c){const r=c();if(r){cards.push(r);bell()}}else if(rnd()<.55){const ok=EV.filter(e=>e.w());if(ok.length)cards.push(pick(ok).f())}
+ const c=CAL[w];if(c){const r=c();if(r){cards.push(r);bell()}}else if(cards.length<2&&rnd()<.45){const ok=EV.filter(e=>e.w());if(ok.length)cards.push(pick(ok).f())}
  return cards}
 
 function endWeek(){if(S.over)return;if(cardOpen)return;setTimeout(()=>tip('week'),400);
@@ -1058,7 +1059,7 @@ function endWeek(){if(S.over)return;if(cardOpen)return;setTimeout(()=>tip('week'
  S.bio=clamp(S.bio+(bioTarget()-S.bio)*.25,0,100);S.chemT=Math.max(0,S.chemT-1);S.fertT=Math.max(0,S.fertT-1);
  if(S.own.compost&&(S.inv.compost||0)<8)add(S.inv,'compost',1);
  {const SP={strawberries:.5,cherries:.5,lettuce:.6,dill:.5,plums:.35,tomatoes:.3,beans:.3,cucumbers:.3,grapes:.3,pears:.2,rhubarb:.2,chillies:.1,apples:.05,potatoes:.03,carrots:.06},lost=[];for(const k in SP){const n=Math.floor((S.inv[k]||0)*SP[k]*(S.own.cool?.5:1));if(n>0){add(S.inv,k,-n);lost.push(n+' '+ITEMN[k])}}if(lost.length)log(`In the pantry, ${lost.join(', ')} went soft. Preserve what you can't eat.`,'bad')}
- const o=S.own;let hy=(S.bio>=60?1:0)+(S.bio>=80?1:0)-3+(o.sofa?1:0)+(o.rugs?1:0)+(o.stove?(w>=38?3:1):0)+(o.lamp?1:0)+(o.radio?1:0)+(o.armchair?1:0)+(o.books?(S.weather==='rain'?2:1):0)+(o.plants?1:0)+(o.kitchen2?1:0)+(o.hammock?2:0)+(o.birdbox?1:0)+(o.lights?1:0)+(o.pergola?1:0)+(S.clean<30?-4:0)+(beauty()>=70?2:0)+(S.weather==='sun'?1:S.weather==='rain'?-1:0);
+ const o=S.own;let hy=(S.bio>=60?1:0)+(S.bio>=80?1:0)-2+(o.sofa?1:0)+(o.rugs?1:0)+(o.stove?(w>=38?3:1):0)+(o.lamp?1:0)+(o.radio?1:0)+(o.armchair?1:0)+(o.books?(S.weather==='rain'?2:1):0)+(o.plants?1:0)+(o.kitchen2?1:0)+(o.hammock?2:0)+(o.birdbox?1:0)+(o.lights?1:0)+(o.pergola?1:0)+(S.clean<30?-2:0)+(beauty()>=70?2:0)+(S.weather==='sun'?1:S.weather==='rain'?-1:0);
  hy+=Math.min(2,nKids())+nKind('cat')+nKind('dog');S.hygge+=hy;S.kr+=550;
  S.week++;
  if(S.week>=44){seasonEnd();return}
@@ -1079,7 +1080,7 @@ function ui(){$('#date').innerHTML=`<b>Uge ${S.week} · ${MONTH(S.week)}</b> <sp
  $('#kr').textContent=fkr(S.kr);$('#en').innerHTML=Array.from({length:Math.max(S.energy,8)},(_,i)=>`<i class="${i<S.energy?'on':''}"></i>`).join('');$('#en').setAttribute('aria-label','Energy '+S.energy);
  $('#stB').style.width=S.standing+'%';$('#hyB').style.width=S.hygge+'%';
  $('#rm').innerHTML=`Remarks <b>${S.remarks}/3</b>`;$('#wn').className=S.warnings?'bad':'';$('#wn').innerHTML=`Warnings <b>${S.warnings}/3</b>`;$('#bt').innerHTML=`Beauty <b>${beauty()}</b> · Nature <b>${Math.round(S.bio)}</b>`;$('#bGoals').textContent=`Goals ${(S.goals||[]).filter(g=>g.done).length}/6`;
- if(sel){const r=tray(sel);$('#tz').textContent=r.t;$('#ts').textContent=r.s;$('#ta').innerHTML=r.A.map((a,i)=>`<button class="btn ${a.pri?'pri':''}" data-a="${i}">${esc(a.l)}<small>${esc(a.n)}</small></button>`).join('');$('#ta').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>r.A[+b.dataset.a].fn())}
+ if(sel){const r=tray(sel);$('#tz').textContent=r.t;$('#ts').textContent=r.s;$('#ta').innerHTML=r.A.map((a,i)=>`<button class="btn ${a.pri?'pri':''}" data-a="${i}">${esc(a.l)}<small>${esc(a.n)}</small></button>`).join('');$('#ta').insertAdjacentHTML('beforeend',`<button class="btn" id="tJobs">Jobs this week<small>back to the list</small></button>`);$('#tJobs').onclick=()=>{sel=null;ui()};$('#ta').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>r.A[+b.dataset.a].fn())}
  else{try{jobsTray()}catch(e){$('#tz').textContent='Welcome to the garden';$('#ts').textContent='Tap anything to see what you can do.';$('#ta').innerHTML=''}}JOBt=-9;$('#bEnd').classList.toggle('pulse',S.energy===0&&!S.over)
  const L=S.log[0];if(L&&L!==lastLog){lastLog=L;const tk=$('#ticker');tk.textContent=L.m;tk.className='on '+(L.k||'');clearTimeout(tkT);tkT=setTimeout(()=>tk.classList.remove('on'),4500)}}
 let lastLog=null,tkT;
