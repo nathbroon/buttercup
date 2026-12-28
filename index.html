@@ -192,9 +192,9 @@ const GHC={
  chili:{n:'Chillies',wk:9,cost:45,y:6,item:'chillies',lvl:3,from:14,to:30,col:'#d42a1d'},
  druer:{n:'Grapes',wk:12,cost:120,y:8,item:'grapes',lvl:3,from:14,to:28,col:'#6b3a7a'}
 };
-const ITEMN={apples:'apples',plums:'plums',cherries:'sour cherries',pears:'pears',potatoes:'potatoes',strawberries:'strawberries',rhubarb:'rhubarb',lettuce:'lettuce',dill:'dill',beans:'beans',carrots:'carrots',tomatoes:'tomatoes',cucumbers:'cucumbers',chillies:'chillies',grapes:'grapes',sugar:'bags of sugar',flour:'bags of flour',honey:'jars of honey',bouquet:'bouquets',compost:'barrows of compost'};
+const ITEMN={apples:'apples',plums:'plums',cherries:'sour cherries',pears:'pears',potatoes:'potatoes',strawberries:'strawberries',rhubarb:'rhubarb',lettuce:'lettuce',dill:'dill',beans:'beans',carrots:'carrots',tomatoes:'tomatoes',cucumbers:'cucumbers',chillies:'chillies',grapes:'grapes',sugar:'bags of sugar',flour:'bags of flour',honey:'jars of honey',cheese:'cheeses',eggs:'boxes of eggs',cream:'cartons of cream',sausages:'packs of sausages',fish:'fish',bouquet:'bouquets',compost:'barrows of compost'};
 const RECIPES=[
- {n:'Æblekage',d:'Danish apple trifle: stewed apples, toasted crumbs, cream',need:{apples:4,sugar:1},dish:'Æblekage',e:1},
+ {n:'Æblekage',d:'Danish apple trifle: stewed apples, toasted crumbs, cream',need:{apples:4,sugar:1},dish:'Æblekage',e:1,bake:1},
  {n:'Reine Claude plum jam',d:'Golden jam from your own greengages',need:{plums:6,sugar:2},jar:'Plum jam',k:3,e:2},
  {n:'Apple jelly',d:'Ingrid Marie makes a rosy, clear jelly',need:{apples:6,sugar:2},jar:'Apple jelly',k:3,e:2},
  {n:'Strawberry jam',d:'For rundstykker on Sunday morning',need:{strawberries:4,sugar:2},jar:'Strawberry jam',k:3,e:2},
@@ -205,11 +205,33 @@ const RECIPES=[
  {n:'Tomato and lettuce salad',d:'Still warm from the greenhouse',need:{tomatoes:3,lettuce:1},dish:'Garden salad',e:1},
  {n:'Pear compote',d:'Clara Frijs pears poached with vanilla',need:{pears:5,sugar:1},dish:'Pear compote',e:1},
  {n:'Carrot and bean gratin',d:'A proper allotment supper',need:{carrots:3,beans:3,flour:1},dish:'Vegetable gratin',e:1},
- {n:'Kanelsnegle',d:'Cinnamon snails — needs only the pantry',need:{flour:1,sugar:1},dish:'Kanelsnegle',e:1},
- {n:'Honey cake',d:'Honningkage from your own bees',need:{honey:1,flour:1},dish:'Honey cake',e:1},
- {n:'Wood-fired pizza',d:'Blistered crust, greenhouse tomatoes',need:{tomatoes:2,flour:1},dish:'Pizza',e:1,req:'pizza'},
- {n:'Grill platter',d:'Pølser, grilled chillies, salad on the outdoor range',need:{lettuce:1,chillies:1},dish:'Grill platter',e:1,req:'range'}
+ {n:'Kanelsnegle',d:'Cinnamon snails — needs only the pantry',need:{flour:1,sugar:1},dish:'Kanelsnegle',e:1,bake:1},
+ {n:'Honey cake',d:'Honningkage from your own bees',need:{honey:1,flour:1},dish:'Honey cake',e:1,bake:1},
+ {n:'Æbleskiver',d:'Round pancake puffs, turned with a knitting needle',need:{flour:1,eggs:1,apples:1},dish:'Æbleskiver',dk:2,e:1,req:'aeble'},
+ {n:'Strawberry lagkage',d:'Layer cake with cream and your own strawberries',need:{flour:1,sugar:1,eggs:1,cream:1,strawberries:3},dish:'Strawberry lagkage',e:1,req:'mixer',bake:1},
+ {n:'Æblemost',d:'Steam-juiced apple juice, bottled for winter',need:{apples:6},jar:'Apple juice',k:3,e:1,req:'juicer'},
+ {n:'Rabarbersaft',d:'Pink rhubarb cordial from the saftkoger',need:{rhubarb:4,sugar:1},jar:'Rhubarb cordial',k:3,e:1,req:'juicer'},
+ {n:'Pizza margherita',d:'Blistered crust, greenhouse tomatoes, melting cheese',need:{flour:1,tomatoes:2,cheese:1},dish:'Pizza',e:1,at:'pizza'},
+ {n:'Pizza bianca',d:'New potatoes sliced thin, dill and olive oil — no tomatoes needed',need:{flour:1,potatoes:2,dill:1,cheese:1},dish:'Pizza',e:1,at:'pizza'},
+ {n:'Pølsepizza',d:'Straight from the købmand: sausage, cheese and dough',need:{flour:1,cheese:1,sausages:1},dish:'Pizza',e:1,at:'pizza'},
+ {n:'Chilli pizza',d:'For the brave, with your own chillies',need:{flour:1,tomatoes:1,chillies:1,cheese:1},dish:'Pizza',e:1,at:'pizza'},
+ {n:'Wood-fired bread',d:'Two crusty loaves in the falling heat',need:{flour:2},dish:'Fresh bread',dk:2,e:1,at:'pizza'},
+ {n:'Baked apples',d:'Ingrid Maries with sugar and butter, in the embers',need:{apples:3,sugar:1},dish:'Baked apples',e:1,at:'pizza'},
+ {n:'Grill platter',d:'Pølser, grilled chillies, salad',need:{sausages:1,lettuce:1},dish:'Grill platter',e:1,at:'range'},
+ {n:'Hot dogs',d:'Ristede pølser in fresh buns, with remoulade',need:{sausages:1,flour:1},dish:'Hot dogs',dk:2,e:1,at:'range'},
+ {n:'Grilled vegetables',d:'Carrots and beans charred on the grill',need:{carrots:2,beans:2},dish:'Grilled vegetables',e:1,at:'range'},
+ {n:'New potatoes on the grill',d:'Wrapped in foil with butter and dill',need:{potatoes:3,dill:1},dish:'Grilled potatoes',e:1,at:'range'},
+ {n:'Røget sild',d:'Hot-smoked herring on rye with chives',need:{fish:1},dish:'Røget sild',dk:2,e:1,at:'smoker'},
+ {n:'Smoked trout salad',d:'Flaked trout, lettuce and pickled cucumber',need:{fish:1,lettuce:1},dish:'Smoked trout salad',e:1,at:'smoker'},
+ {n:'Smoked cheese',d:'A whole cheese, smoked over beech chips',need:{cheese:1},dish:'Smoked cheese',e:1,at:'smoker'},
+ {n:'Snobrød',d:'Twist bread on sticks over the fire — children adore it',need:{flour:1},dish:'Snobrød',dk:2,e:1,at:'fire'},
+ {n:'Bålgryde',d:'A stew of potatoes and carrots in the hanging pot',need:{potatoes:2,carrots:2},dish:'Bålgryde',e:1,at:'fire'},
+ {n:'Campfire æbleskiver',d:'Apple slices in batter, fried in the pot',need:{apples:2,flour:1,eggs:1},dish:'Æbleskiver',dk:2,e:1,at:'fire'}
 ];
+const STATIONS={kitchen:{t:'The galley kitchen',s:'Indoor cooking, baking and preserving'},pizza:{t:'The pizza oven',s:'Wood-fired: pizza, bread and anything that likes 400 degrees'},range:{t:'The outdoor range and grill',s:'Grill and two burners on the terrace'},smoker:{t:'The smoker',s:'Beech chips and a slow afternoon'},fire:{t:'The fire bowl',s:'A tripod, a cast-iron pot and sticks for bread'}};
+const ITEM1={apples:'apple',plums:'plum',cherries:'sour cherry',pears:'pear',potatoes:'potato',strawberries:'strawberry',tomatoes:'tomato',cucumbers:'cucumber',chillies:'chilli',carrots:'carrot',sugar:'bag of sugar',flour:'bag of flour',honey:'jar of honey',bouquet:'bouquet',compost:'barrow of compost',cheese:'cheese',eggs:'box of eggs',cream:'carton of cream',sausages:'pack of sausages',grapes:'bunch of grapes'};
+const iq=(k,v)=>v+' '+(v===1&&ITEM1[k]||ITEMN[k]||k);
+const PANTRY=['sugar','flour','cheese','eggs','cream','sausages','fish'];
 const SHOP=[
  {id:'bulbs',c:'Garden',n:'Bulbs and perennials',d:'Fill the entrance bed: tulips, alliums, peonies, lavender',cost:400,rep:3},
  {id:'roses',c:'Garden',n:'Rose bed',d:'Old shrub roses along the front of the cottage',cost:900},
@@ -243,8 +265,8 @@ const SHOP=[
  {id:'lights',c:'Outdoors',n:'Festoon lights and lanterns',d:'Strung along the patio',cost:300},
  {id:'hammock',c:'Outdoors',n:'Hammock',d:'Between the Ingrid Marie and a post. Pure hygge',cost:800},
  {id:'pergola',c:'Outdoors',n:'Pergola',d:'Timber pergola over the patio',cost:4500},
- {id:'pizza',c:'Outdoors',n:'Wood-fired pizza oven',d:'Unlocks pizza; Lars will be round in minutes',cost:5200},
- {id:'range',c:'Outdoors',n:'Outdoor range and grill',d:'Unlocks the grill platter',cost:3200},
+ {id:'pizza',c:'Outdoors',n:'Wood-fired pizza oven',d:'Pizzas, bread and baked apples, and pizza nights for the neighbours. Lars will be round in minutes',cost:5200},
+ {id:'range',c:'Outdoors',n:'Outdoor range and grill',d:'Grill platters, hot dogs, grilled vegetables and potatoes',cost:3200},
  {id:'flag',c:'Outdoors',n:'Flagpole with Dannebrog',d:'Raise it on flag days. Lower it at sunset!',cost:1800},
  {id:'sofa',c:'House',n:'Linen sofa',d:'For the sunken living area',cost:3200},
  {id:'table',c:'House',n:'Oak dining table',d:'Replaces the wobbly one by the glass doors',cost:2400},
@@ -263,7 +285,10 @@ const SHOP=[
  {id:'tv',c:'House',n:'Little TV',d:'A small TV on a teak cabinet in the living-room corner. For rainy evenings and the football',cost:1200},
  {id:'stove',c:'House',n:'Wood-burning stove',d:'Brændeovn — cosy autumn weekends, extra energy from September',cost:6800},
  {id:'sugar',c:'Pantry',n:'Sugar',d:'1 kg bag from the købmand',cost:15,cons:'sugar'},
- {id:'flour',c:'Pantry',n:'Flour',d:'1 kg bag',cost:12,cons:'flour'}
+ {id:'flour',c:'Pantry',n:'Flour',d:'1 kg bag',cost:12,cons:'flour'},
+ {id:'cheese',c:'Pantry',n:'Cheese',d:'Mozzarella and a wedge of Danbo',cost:25,cons:'cheese'},{id:'eggs',c:'Pantry',n:'Eggs',d:'Six from the farm shop',cost:22,cons:'eggs'},{id:'cream',c:'Pantry',n:'Cream',d:'Piskefløde, half a litre',cost:18,cons:'cream'},{id:'sausages',c:'Pantry',n:'Sausages',d:'Pølser from the butcher',cost:35,cons:'sausages'},{id:'fish',c:'Pantry',n:'Fish',d:'Fresh herring or trout from the harbour',cost:40,cons:'fish'},
+ {id:'mixer',c:'Kitchen',n:'Stand mixer',d:'Unlocks lagkage; cakes and bakes make two',cost:2200},{id:'juicer',c:'Kitchen',n:'Saftkoger (steam juicer)',d:'Apple juice and rhubarb cordial by the bottle',cost:450},{id:'aeble',c:'Kitchen',n:'Æbleskive pan',d:'Cast iron with seven hollows. Unlocks æbleskiver',cost:180},
+ {id:'smoker',c:'Outdoors',n:'Smoker (røgeovn)',d:'Hot-smoked herring, trout and cheese, next to the range',cost:1800},{id:'fire',c:'Outdoors',n:'Fire bowl with a tripod',d:'Snobrød, stews in a hanging pot, and long evenings. A bålfad is allowed; bonfires are not',cost:900}
 ];
 const NB={
  L:{n:'Birthe & Henning',s:'Birthe',d:'Retired, on the board, keeper of the rulebook',likes:'jar'},
@@ -526,8 +551,10 @@ function tray(id){
  else if(id==='catio'||id==='cats'){const v=Math.round(S.cj??60);t=id==='catio'?'The catio':nKind('cat')>1?'The cats':catNames()||'Cats';s=nKind('cat')?`${catNames()} · ${cjWord(v)} (${v}%)${id==='catio'?' · shelves, hammock, cat tree and a flap into the living room':S.own.catio?' · they have the catio':''}${S.own.bells?' · bell collars':''}`:'Empty for now — add a cat on the household screen';catTray(ac)}
  else if(id==='gw'){const g=gw();t='Garden-waste heap';s=`${gwWord()} by the compost bin · ${Math.round(g.s)} soft, ${Math.round(g.w)} woody · ${contOn()?'the green container is out now':'next green container '+nextCont()}`;gwTray(ac)}
  else if(id==='cont'){t='Grøn container';s=`On the p-plads until ${GWD[S.week][1]} · ${Math.round(100-S.cont.space)}% full · garden waste only · your heap: ${gwWord()}`;gwTray(ac)}
- else if(id==='pizza'){t='Pizza oven';s='Wood-fired, terracotta dome';ac('Bake in the oven','Kitchen',()=>openKitchen(),{pri:1})}
- else if(id==='range'){t='Outdoor range';s='Grill and two burners';ac('Cook outdoors','Kitchen',()=>openKitchen(),{pri:1})}
+ else if(id==='pizza'){t='Pizza oven';s='Wood-fired, terracotta dome';ac('Make pizza','Pizzas, bread and baked apples',()=>openKitchen('pizza'),{pri:1});ac('Pizza night for the neighbours','2 energy · once a week',()=>pizzaNight())}
+ else if(id==='smoker'){t='The smoker';s='Hot-smoked fish and cheese over beech chips';ac('Smoke something','Herring, trout or cheese',()=>openKitchen('smoker'),{pri:1})}
+ else if(id==='fire'){t='The fire bowl';s='Tripod, cast-iron pot and three log seats';ac('Cook over the fire','Snobrød, stew, æbleskiver',()=>openKitchen('fire'),{pri:1});ac('An evening round the fire','1 energy · hygge',()=>act(1,0,()=>{S.hygge+=7+(nKids()?3:0);log(pick(['Sat round the fire bowl until the stars came out.','Fire, blankets and a thermos of cocoa. Nobody wanted to go in.','The fire crackled; an owl answered from the next plot.']))}))}
+ else if(id==='range'){t='Outdoor range';s='Grill and two burners';ac('Fire up the grill','Grill platter, hot dogs, vegetables',()=>openKitchen('range'),{pri:1})}
  else if(id==='club'){t='Fælleshuset';s='The clubhouse across the havegang: notice board, pétanque, long tables for fællesspisning';ac('Read the notice board','Rules and calendar',()=>openBoard(),{pri:1});ac('Pop to the købmand','Sugar and flour',()=>openShop('Pantry'));ac('A game of pétanque','1 energy · hygge, standing',()=>act(1,0,()=>{S.hygge+=5;S.standing+=1;log(pick(['Lost narrowly to plot 9 at pétanque.','Won at pétanque against the chairman. He took it well.','A long game of pétanque with a thermos of coffee.']))}));if(S.week%2===0)ac('Kontortid','Wednesday 16:30–18:00 · the board’s office',()=>kontor())}
  else if(id.startsWith('plot:')){const[,c,r]=id.split(':'),P=plotGen(+c,+r);t=`The ${P.name}s' plot`;s=P.desc;ac('Wave over the hedge','Free',()=>act(0,0,()=>{S.standing+=.5;log(`Waved to the ${P.name}s. They waved back.`)}),{pri:1})}
  else if(id==='pond'){t='Wildlife pond';s=`Frogs, newts and dragonflies · nature ${Math.round(S.bio)}`;ac('Sit by the pond','1 energy · hygge',()=>act(1,0,()=>{S.hygge+=6;log(pick(['A frog plops in as you sit down.','A blue hawker dragonfly zips past your ear.','Pond skaters scatter across the surface.']))}),{pri:1});ac('Clear blanket weed','1 energy',()=>act(1,0,()=>{S.bio+=1;log('Pulled out the blanket weed and left it on the edge so the creatures can crawl back.')}))}
@@ -556,14 +583,14 @@ function nextCard(){const c=Q.shift();if(!c){cardOpen=false;modal.classList.remo
  sheet.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=ch[+b.dataset.i];if((x.e||0)>S.energy){toast('Not enough energy');return}if((x.kr||0)>S.kr){toast('Not enough kroner');return}S.energy-=x.e||0;S.kr-=x.kr||0;const r=x.fn&&x.fn();after();if(r&&r.t)Q.unshift(r);nextCard()})}
 const out=(t,b)=>({t,b,c:[{l:'Carry on'}]});
 
-function openShop(cat='Garden'){const cats=['Garden','Nature','Tools','Outdoors','House','Cats','Pantry'];
+function openShop(cat='Garden'){const cats=['Garden','Nature','Tools','Outdoors','House','Kitchen','Cats','Pantry'];
  const draw=c=>{const items=SHOP.filter(i=>i.c===c).map(i=>{const owned=i.rep?(S.flowers-1>=i.rep):(i.cons?false:S.own[i.id]);const lock=i.req&&!S.own[i.req];
   return`<div class="item"><div><b>${esc(i.n)}</b><span>${esc(i.d)}${lock?' · needs '+esc(SHOP.find(x=>x.id===i.req).n.toLowerCase()):''}</span></div><button class="btn ${owned?'':'pri'}" data-b="${i.id}" ${owned||lock||S.kr<i.cost?'disabled':''}>${owned?'Owned':`<span class="price">${fkr(i.cost)}</span>`}</button></div>`}).join('');
   openModal(`<h2>Shop</h2><p class="small">You have <b>${fkr(S.kr)}</b>. Garden centre, flea market and the købmand on the corner.</p><div class="tabs">${cats.map(x=>`<button class="${x===c?'on':''}" data-t="${x}">${x}</button>`).join('')}</div><div class="items">${items}</div>`);
   sheet.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>draw(b.dataset.t));
   sheet.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{buy(b.dataset.b);draw(c)})};draw(cat)}
 function buy(id){const i=SHOP.find(x=>x.id===id);if(S.kr<i.cost)return;S.kr-=i.cost;sfx('coin');
- if(i.cons){add(S.inv,i.cons);toast('Bought a bag of '+i.cons)}
+ if(i.cons){add(S.inv,i.cons);toast('Bought: '+i.n.toLowerCase())}
  else if(i.rep){S.flowers++;log('Planted bulbs and perennials in the entrance bed.')}
  else{S.own[id]=true;S.sc.buys++;if(i.c==='Nature')tip('nature');log('New: '+i.n+'.','good');
   if(id==='gh2')S.gh.lvl=2;if(id==='gh3')S.gh.lvl=3;
@@ -572,15 +599,27 @@ function buy(id){const i=SHOP.find(x=>x.id===id);if(S.kr<i.cost)return;S.kr-=i.c
   if(id==='roses')rel('B',5);if(id==='wild'){rel('L',-6);rel('B',6)}if(id==='pond'||id==='hhouse'||id==='hotel')rel('B',3);if(id==='robot')rel('L',-3);if(id==='pizza')rel('R',8)}
  after()}
 
-function openKitchen(){const pan=Object.entries(S.inv).filter(e=>e[1]>0).map(([k,v])=>`<span>${v} ${esc(ITEMN[k]||k)}</span>`).join('')||'<span>Empty — harvest something</span>';
+function openKitchen(st='kitchen'){const S0=STATIONS[st]||STATIONS.kitchen,list=RECIPES.map((r,i)=>[r,i]).filter(([r])=>(r.at||'kitchen')===st);
+ const pan=Object.entries(S.inv).filter(e=>e[1]>0).map(([k,v])=>`<span>${esc(iq(k,v))}</span>`).join('')||'<span>Empty — harvest something</span>';
  const dj=[...Object.entries(S.dishes).map(([k,v])=>`<span>${v}× ${esc(k)}</span>`),...Object.entries(S.jars).map(([k,v])=>`<span>${v} jar${v>1?'s':''} of ${esc(k.toLowerCase())}</span>`)].join('')||'<span>Nothing yet</span>';
- const rec=RECIPES.map((r,i)=>{if(r.req&&!S.own[r.req])return'';const ok=Object.entries(r.need).every(([k,v])=>(S.inv[k]||0)>=v);
-  return`<div class="item"><div><b>${esc(r.n)}</b><span>${esc(r.d)} · ${Object.entries(r.need).map(([k,v])=>v+' '+(ITEMN[k]||k)).join(', ')} → ${r.jar?r.k+' jars':'1 dish'}</span></div><button class="btn ${ok?'pri':''}" data-r="${i}" ${ok&&S.energy>=r.e?'':'disabled'}>Cook<small>${r.e} energy</small></button></div>`}).join('');
- openModal(`<h2>The galley kitchen</h2><p class="small">Pantry</p><div class="pantry">${pan}</div><p class="small">Dishes and preserves</p><div class="pantry">${dj}</div>
- <div class="ch" style="grid-template-columns:1fr 1fr;margin:8px 0 12px"><button class="btn" id="bs">Buy sugar<small>15 kr</small></button><button class="btn" id="bf">Buy flour<small>12 kr</small></button></div><div class="items">${rec}</div>`);
- $('#bs').onclick=()=>{buy('sugar');openKitchen()};$('#bf').onclick=()=>{buy('flour');openKitchen()};
- sheet.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=RECIPES[+b.dataset.r];act(r.e,0,()=>{for(const k in r.need)add(S.inv,k,-r.need[k]);if(r.jar){const k=r.k+(S.own.kitchen2?1:0);S.sc.jars+=k;add(S.jars,r.jar,k);log(`Made ${k} jars of ${r.jar.toLowerCase()}.`,'good')}else{add(S.dishes,r.dish);log(`Made ${r.dish}.`,'good')}S.clean-=6;S.hygge+=3;sfx('chime')});openKitchen()})}
-
+ const needP=PANTRY.filter(k=>list.some(([r])=>r.need[k]&&(!r.req||S.own[r.req])));
+ const rec=list.map(([r,i])=>{if(r.req&&!S.own[r.req]){const it=SHOP.find(x=>x.id===r.req);return`<div class="item" style="opacity:.55"><div><b>${esc(r.n)}</b><span>Needs ${esc(it?it.n.toLowerCase():r.req)} from the shop</span></div></div>`}
+  const ok=Object.entries(r.need).every(([k,v])=>(S.inv[k]||0)>=v),k=r.jar?r.k+(S.own.kitchen2?1:0):(r.dk||1)*(r.bake&&S.own.mixer?2:1);
+  return`<div class="item"><div><b>${esc(r.n)}</b><span>${esc(r.d)} · ${Object.entries(r.need).map(([k,v])=>`<i style="font-style:normal;${(S.inv[k]||0)<v?'color:#b0503a':''}">${esc(iq(k,v))}</i>`).join(', ')} → ${r.jar?k+' jars':k>1?k+' servings':'1 dish'}</span></div><button class="btn ${ok?'pri':''}" data-r="${i}" ${ok&&S.energy>=r.e?'':'disabled'}>Cook<small>${r.e} energy</small></button></div>`}).join('');
+ const other=Object.keys(STATIONS).filter(k=>k!==st&&(k==='kitchen'||S.own[k])).map(k=>`<button class="btn" data-st="${k}">${esc(STATIONS[k].t.replace(/^The /,''))}</button>`).join('');
+ openModal(`<h2>${S0.t}</h2><p class="small">${S0.s}</p><p class="small">Pantry</p><div class="pantry">${pan}</div><p class="small">Dishes and preserves</p><div class="pantry">${dj}</div>
+ ${needP.length?`<p class="small">From the købmand</p><div class="ch" style="grid-template-columns:repeat(${Math.min(4,needP.length)},minmax(0,1fr));margin:4px 0 12px">${needP.map(k=>{const it=SHOP.find(x=>x.id===k);return`<button class="btn" data-b="${k}" ${S.kr<it.cost?'disabled':''}>${esc(it.n)}<small>${it.cost} kr</small></button>`}).join('')}</div>`:''}
+ <div class="items">${rec||'<p>Nothing to cook here yet.</p>'}</div>${other?`<p class="small" style="margin-top:12px">Other places to cook</p><div class="ch" style="grid-template-columns:repeat(3,minmax(0,1fr))">${other}</div>`:''}`);
+ sheet.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{buy(b.dataset.b);openKitchen(st)});
+ sheet.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>openKitchen(b.dataset.st));
+ sheet.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=RECIPES[+b.dataset.r];act(r.e,0,()=>{for(const k in r.need)add(S.inv,k,-r.need[k]);
+  if(r.jar){const k=r.k+(S.own.kitchen2?1:0);S.sc.jars+=k;add(S.jars,r.jar,k);log(`Made ${k} jars of ${r.jar.toLowerCase()}.`,'good')}
+  else{const k=(r.dk||1)*(r.bake&&S.own.mixer?2:1);add(S.dishes,r.dish,k);log(st==='kitchen'?`Made ${k>1?k+' servings of ':''}${r.dish}.`:pick([`${r.n} at the ${STATIONS[st].t.replace(/^The /,'')} — the smell carried three plots.`,`Made ${r.n.toLowerCase()} outside. Lars leaned over the hedge to ask what it was.`,`${r.n}, cooked in the open air.`]),'good')}
+  if(st==='kitchen')S.clean-=6;S.hygge+=st==='kitchen'?3:5;if(st==='fire'&&nKids())S.hygge+=3;sfx('chime')});openKitchen(st)})}
+function pizzaNight(){const need={flour:2,cheese:2};const short=Object.entries(need).reduce((a,[k,v])=>a+Math.max(0,v-(S.inv[k]||0))*SHOP.find(x=>x.id===k).cost,0);
+ card({t:'Pizza night',b:`<p>Light the oven at four, invite the neighbours at six, and keep the pizzas coming until the light goes.</p><p class="small">Uses 2 flour and 2 cheese${short?` — ${short} kr to top up from the købmand`:''}. Once a week.</p>`,
+  c:[{l:'Fire it up',n:`2 energy${short?' · '+short+' kr':''}`,e:2,kr:short,dis:S.pizzaW===S.week,fn:()=>{for(const[k,v]of Object.entries(need))S.inv[k]=Math.max(0,(S.inv[k]||0)-v);S.pizzaW=S.week;S.hygge+=10;S.standing+=3;for(const k of['L','R','B'])rel(k,k==='R'?9:5);S.sc.host=(S.sc.host||0)+1;sfx('chime');
+   return out('Pizza night',`<p>${pick(['Lars ate five and gave a speech about dough.','Birthe brought a salad and stayed until the candles burned down.','Inge taught everyone to throw the dough, badly.','Someone from plot 31 smelled it from the havegang and was given a slice.'])} Eleven pizzas, two burnt, none wasted.</p>`)}},{l:'Not tonight'}]})}
 function giftOptions(){const o=[];for(const k in S.jars)o.push({id:'j:'+k,l:'A jar of '+k.toLowerCase(),t:'jar'});for(const k in S.dishes)o.push({id:'d:'+k,l:k,t:'dish'});
  if(S.inv.bouquet)o.push({id:'i:bouquet',l:'A bouquet from the entrance bed',t:'bouquet'});if(S.inv.honey)o.push({id:'i:honey',l:'A jar of your own honey',t:'bouquet'});
  for(const f of['apples','plums','pears','cherries','strawberries','tomatoes'])if((S.inv[f]||0)>=5)o.push({id:'f:'+f,l:'A bag of 5 '+ITEMN[f],t:'fruit'});return o}
@@ -825,6 +864,20 @@ function drawLegoShelf(){const L=lg();L.done.slice(-2).forEach((id,i)=>{const k=
  else for(let s=0;s<3;s++)box(x-.09+s*.06,y-.05,.06,.1,.12+((s*7)%3)*.04,k.c[s%k.c.length],z,{t:shd(k.c[(s+1)%k.c.length],0)})})}
 function drawTV(){const x0=10.88,x1=11.5,y0=8.5,y1=9.02;box(x0,y0,x1-x0,y1-y0,.42,'#9a6a40',0,{t:'#a8774a'});line(pj(x0+.31,y1+.002,.05),pj(x0+.31,y1+.002,.38),'rgba(0,0,0,.25)',.012);
  box(x0+.06,y0+.12,.5,.08,.36,'#1e1f22',.42,{t:'#2a2b2e'});const g=ctx.createLinearGradient(...pj(x0+.1,y0+.2,.8),...pj(x0+.52,y0+.2,.48));g.addColorStop(0,'#3a5a7a');g.addColorStop(1,'#1a2a3a');poly(fq(x0+.09,x0+.53,y0+.201,.46,.75),g);poly([pj(x0+.12,y0+.202,.72),pj(x0+.3,y0+.202,.72),pj(x0+.12,y0+.202,.55)],'rgba(255,255,255,.12)')}
+
+
+/* cooking equipment drawings */
+function drawSmoker(){const x0=6.5,y0=6.0,w=.5,d=.45;line(pj(x0+.05,y0+d-.03,0),pj(x0+.05,y0+d-.03,.25),'#222',.04);line(pj(x0+w-.05,y0+d-.03,0),pj(x0+w-.05,y0+d-.03,.25),'#222',.04);
+ box(x0,y0,w,d,.75,'#2f3133',.25,{t:'#3a3d40'});poly(fq(x0+.06,x0+w-.06,y0+d+.002,.33,.92),'#26282a');for(const z of[.45,.62,.8])line(pj(x0+.08,y0+d+.003,z),pj(x0+w-.08,y0+d+.003,z),'rgba(255,255,255,.08)',.012);
+ {const h=pj(x0+w-.1,y0+d+.004,.64);line(h,[h[0]+.06,h[1]],'#c9a24a',.03);const t=pj(x0+.12,y0+d+.004,.86);circ(t[0],t[1],.04,'#ddd');line(t,[t[0]+.02,t[1]-.02],'#c23b2a',.01)}
+ cyl(x0+w-.14,y0+.14,.05,1.0,1.35,'#2a2a2a','#444');const tm=performance.now()/1000;for(let i=0;i<3;i++){const p=pj(x0+w-.14,y0+.14,1.45+i*.18);circ(p[0]-.04*i,p[1],.06+i*.035,'rgba(220,220,220,'+(.25-i*.07)+')')}}
+function drawFireBowl(){const cx=6.45,cy=8.35;seed(97);for(const[a,c]of[[0.6,'#8a6440'],[2.6,'#7a5530'],[4.4,'#8a6440']]){const x=cx+Math.cos(a)*.85,y=cy+Math.sin(a)*.6;cyl(x,y,.17,0,.36,c,'#c9a26b');const p=pj(x,y,.37);circ(p[0],p[1],.1,'#b08a55');circ(p[0],p[1],.05,'#c9a26b')}
+ cyl(cx,cy,.08,0,.2,'#2a2a2a');{const p=pj(cx,cy,.42);ell(p[0],p[1],.42,.42,'#2b2b2b');ell(p[0],p[1],.36,.36,'#1a1a1a');for(let i=0;i<5;i++){const a=i*1.26;line([p[0]+Math.cos(a)*.25,p[1]+Math.sin(a)*.25],[p[0]-Math.cos(a)*.05,p[1]-Math.sin(a)*.05],'#6b4a2e',.05)}circ(p[0],p[1],.13,'rgba(255,140,50,.55)');circ(p[0],p[1],.07,'rgba(255,210,120,.7)')}
+ const top=pj(cx,cy,1.5);for(const a of[0,2.1,4.2]){line(pj(cx+Math.cos(a)*.5,cy+Math.sin(a)*.42,0),top,'#3a3a3a',.03)}line(top,pj(cx,cy,.95),'#555',.012);cyl(cx,cy,.13,.7,.95,'#222','#333');{const p=pj(cx,cy,.97);ctx.beginPath();ctx.arc(p[0],p[1]-.04,.12,Math.PI,0);ctx.strokeStyle='#555';ctx.lineWidth=.012;ctx.stroke()}}
+function drawKitchenGear(){const o=S.own;
+ if(o.juicer){cyl(4.0,3.78,.1,.915,1.22,'#c3c9cc','#d8dde0');{const p=pj(4.0,3.78,1.24);circ(p[0],p[1],.03,'#222');const a=pj(4.1,3.78,1.0);line(a,[a[0]+.12,a[1]+.04],'#8a8f94',.02);}}
+ if(o.aeble){cyl(4.1,4.12,.1,.915,.955,'#2a2a2a','#333');{const c=pj(4.1,4.12,.957);for(let i=0;i<7;i++){const a=i/6*6.28,r=i?.055:0;circ(c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r,.022,'#c98a3a')}line(c,[c[0]+.2,c[1]-.06],'#2a2a2a',.03)}}}
+function drawMixer(){if(!S.own.mixer)return;const x=6.15,y=2.98,z=.93,c='#c23b2a';box(x-.1,y-.07,.2,.16,.04,c,z);cyl(x+.02,y,.07,z+.04,z+.16,'#d8dde0','#c3c9cc');line(pj(x-.07,y,z+.04),pj(x-.07,y,z+.3),c,.06);box(x-.12,y-.05,.24,.1,.07,c,z+.27,{t:shd(c,.15)})}
 
 /* ---------- calendar & events ---------- */
 const CALN={14:'Standerhejsning — flag up, the season opens (Saturday 12:00)',17:'Fællesarbejde — Saturday 10–12, grill after',18:'Generalforsamling — annual general meeting',21:'Fællesarbejde — Wednesday 17–19',23:'Grundlovsdag — flag day',24:'Havevandring, and the præmiehave committee from HF Frydenlund',25:'Sankt Hans on the green',26:'Grøn container Friday–Sunday · Fællesarbejde Saturday',28:'Sommerfest and fællesspisning',29:'The havekonsulent judges the nominated præmiehaver',32:'Fællesarbejde — Saturday 10–12',33:'Havevandring — garden inspection',36:'Høstmarked — harvest market',37:'Fællesarbejde — Wednesday 17–19',43:'Grøn container Friday–Sunday · Fællesarbejde Saturday · Standernedtagning Sunday'};
@@ -1212,10 +1265,11 @@ function insideParts(){const o=S.own,P=[],A=(y,d)=>P.push({y,d}),IW='#eef0e8',k2
    for(const[a,b]of[[3.88,4.1],[4.12,4.1],[3.88,4.48],[4.12,4.48]])ringH(a,b,.91,.08,'#555',.02);poly(P3([[3.72,3.95,.9],[3.72,4.65,.9],[3.72,4.65,1.55],[3.72,3.95,1.55]]),'#c23b2a')}
   else{poly(tq(3.78,3.98,.44,.6,.912),'#1e1f22');for(const[a,b]of[[3.9,4.14],[4.1,4.14],[3.9,4.46],[4.1,4.46]])ringH(a,b,.913,.075,'#666',.015)}
   cyl(3.9,4.46,.11,.915,1.04,'#c23b2a','#d4553f');{const p=pj(3.9,4.46,1.05);circ(p[0],p[1],.03,'#222')}
-  cyl(4.1,4.12,.075,.915,1.08,'#e8e2d0','#f2eee2');{const a=pj(4.16,4.12,1.0);line(a,[a[0]+.08,a[1]-.06],'#e8e2d0',.03);const h=pj(4.1,4.12,1.1);ctx.beginPath();ctx.arc(h[0],h[1]+.03,.06,Math.PI,0);ctx.strokeStyle='#2a2a2a';ctx.lineWidth=.015;ctx.stroke()}
+  if(!o.aeble){cyl(4.1,4.12,.075,.915,1.08,'#e8e2d0','#f2eee2');const a=pj(4.16,4.12,1.0);line(a,[a[0]+.08,a[1]-.06],'#e8e2d0',.03);const h=pj(4.1,4.12,1.1);ctx.beginPath();ctx.arc(h[0],h[1]+.03,.06,Math.PI,0);ctx.strokeStyle='#2a2a2a';ctx.lineWidth=.015;ctx.stroke()}
   /* board, bread and a coffee pot */
   poly(tq(3.8,2.72,.4,.32,.913),'#b8864e');{const p=pj(4.0,2.88,.95);ell(p[0],p[1],.13,.07,'#b5793a');ell(p[0]-.02,p[1]-.03,.09,.04,'#cc9150')}
   cyl(3.92,4.66,.05,.915,1.06,'#2f2f2f','#444')});
+ A(4.76,drawKitchenGear);A(4.26,drawMixer);
  /* apple racks and cool box */
  if(o.cool)A(2.52,()=>{seed(530);for(let i=0;i<3;i++){const z=i*.27,x0=6.62,x1=7.42;box(x0,1.98,x1-x0,.52,.25,'#c9a06a',z,{t:'#b48a55'});for(let s=0;s<3;s++){const zz=z+.04+s*.075;line(pj(x0,2.5,zz),pj(x1,2.5,zz),'#a77a45',.012)}for(let j=0;j<6;j++){const p=pj(x0+.1+j*.12,2.5,z+.1);circ(p[0],p[1],.045,j%2?'#c0392b':'#d4a43a')}}
   for(let j=0;j<12;j++){const p=pj(6.72+(j%6)*.12,2.1+Math.floor(j/6)*.18,.82);circ(p[0],p[1],.055,j%3?'#c0392b':'#8fb03a');circ(p[0]-.015,p[1]-.015,.015,'rgba(255,255,255,.5)')}});
@@ -1444,7 +1498,7 @@ function objs(){const o=[],ow=S.own,A=(y,d,sh)=>o.push({y,d,sh});const hL=S.hedg
  for(const k in S.trees)A(T[k].y+.1,()=>treeTrunk(k),()=>shDisc(T[k].x,T[k].y,S.trees[k].r*.95,treeZ(k),.24));
  A(23.95,drawFlowers);if(ow.roses)A(5.6,drawRoses);
  A(6.9,drawPatio,()=>{if(ow.pergola)shBox(11.8,2.2,3.2,4,2.4,.1)});
- if(ow.pizza)A(8.0,drawPizza,()=>shBox(11.9,7.0,1.1,1,1.4));if(ow.range)A(6.95,drawRange,()=>shBox(5.2,6.3,1.1,.65,.9));
+ if(ow.pizza)A(8.0,drawPizza,()=>shBox(11.9,7.0,1.1,1,1.4));if(ow.range)A(6.95,drawRange,()=>shBox(5.2,6.3,1.1,.65,.9));if(ow.smoker)A(6.5,drawSmoker,()=>shBox(6.5,6.0,.5,.45,1.1));if(ow.fire)A(8.9,drawFireBowl);
  if(ow.hive)A(15.7,drawHive,()=>shBox(1.3,15.1,.7,.6,1.1));if(ow.compost)A(21.6,drawCompost,()=>shBox(6.6,20.6,1,1,.7));if(ow.barrel)A(14,drawBarrel,()=>shDisc(6.3,13.9,.33,1,.2));
  A(21.4,drawGW,()=>{const n=gwT();if(n>=.3)shDisc(8.5,20.85,.3+.4*Math.min(1,n/14),.4,.18)});A(26.06,drawSkip);if(ow.sign)A(25.03,drawPlotSign);if(ow.catio){A(CY0+.02,()=>drawCatio(true),()=>poly([pj(CX0,CY0,0),pj(CX1,CY0,0),pj(CX1+CTH*SX,CY1-CTH*SY,0),pj(CX0+CTH*SX,CY1-CTH*SY,0)],'rgba(0,0,0,.25)'));A(CY1+.01,()=>drawCatio(false))}if(ow.catgrass)A(CY1+.45,drawCatGrass);if(ow.pond)A(19.45,drawPond);if(ow.wild)A(15.0,drawWild);if(ow.hotel)A(9.32,drawHotel,()=>shBox(1.1,9,.6,.32,1.3,.15));if(ow.hhouse)A(23.6,drawHHouse);if(ow.bath)A(10.35,drawBath,()=>shDisc(10.9,10.3,.3,.8,.15));if(ow.logs)A(15.9,drawLogs);if(ow.nettles)A(24,drawNettles);
  if(ow.frame)A(17.1,()=>{box(4.1,16.2,1.4,.9,.35,'#9a6a3b');poly(P3([[4.1,16.2,.55],[5.5,16.2,.55],[5.5,17.1,.35],[4.1,17.1,.35]]),'rgba(215,240,250,.55)','#fff',.03);seed(31);for(let i=0;i<6;i++){const p=pj(4.3+i*.2,16.6,.38);circ(p[0],p[1],.07,'#6aa64a')}},()=>shBox(4.1,16.2,1.4,.9,.5,.15));
@@ -1498,7 +1552,7 @@ function dyn(t){ctx=mc;mc.setTransform(1,0,0,1,0,0);mc.drawImage(lay,0,0);view(m
 function pill(x,y,t,bg='rgba(255,253,246,.94)',fg='#1d2a20'){ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);const k=sc/dpr,px=(x-VX0)*k,py=(y-VY0)*k;ctx.font='800 12px Nunito,sans-serif';const w=ctx.measureText(t).width+14;ctx.fillStyle='rgba(0,0,0,.18)';rr(px-w/2+1,py-9,w,20,10);ctx.fill();ctx.fillStyle=bg;rr(px-w/2,py-10,w,20,10);ctx.fill();ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,px,py+.5);ctx.restore()}
 
 function zones(){const z=[],o=S.own;if(inside)z.push({id:'kitchen',r:[3.6,1.8,2.9,3.05]},{id:'dining',r:[6.5,1.8,5.1,3.05]},{id:'living',r:[8,4.85,3.6,4.4]});
- if(o.pizza)z.push({id:'pizza',r:[11.6,6.0,1.5,2.1]});if(o.range)z.push({id:'range',r:[4.9,5.7,1.5,1.4]});if(o.catio&&!inside)z.push({id:'catio',r:[CX0-.1,CY0-.3,CX1-CX0+.2,CY1-CY0+.4]});if(o.hive)z.push({id:'hive',r:[1,14.4,1.2,1.4]});if(o.flag)z.push({id:'flag',r:[5.6,19.4,2.2,4.3]});
+ if(o.pizza)z.push({id:'pizza',r:[11.6,6.0,1.5,2.1]});if(o.smoker)z.push({id:'smoker',r:[6.35,5.3,.9,1.45]});if(o.fire)z.push({id:'fire',r:[5.6,7.6,1.8,1.5]});if(o.range)z.push({id:'range',r:[4.9,5.7,1.5,1.4]});if(o.catio&&!inside)z.push({id:'catio',r:[CX0-.1,CY0-.3,CX1-CX0+.2,CY1-CY0+.4]});if(o.hive)z.push({id:'hive',r:[1,14.4,1.2,1.4]});if(o.flag)z.push({id:'flag',r:[5.6,19.4,2.2,4.3]});
  if(gwT()>=.3)z.push({id:'gw',r:[7.8,19.75,1.9,2.0]});if(contOn())z.push({id:'cont',r:[3.1,24.4,3.4,1.9]});z.push({id:'gate',r:[13,23.2,2.1,2]},{id:'gate',r:[VX0,25.1,W,2.4]});
  for(const k in S.trees){const c=canopyC(k);z.push({id:k,c:[c[0],c[1],S.trees[k].r*.92]})}
  z.push({id:'gh',r:[4,9.6,2.1,3.9]},{id:'outhouse',r:[.4,.7,2.4,4.1]},{id:'house',r:[2.9,.2,8.9,9.2]},{id:'patio',r:[11.6,.8,3.5,5.6]});
