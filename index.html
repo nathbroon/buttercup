@@ -422,13 +422,13 @@ function capture(){const c=document.createElement('canvas');c.width=cv.width;c.h
  let url='';try{url=c.toDataURL('image/jpeg',.92)}catch(e){}openModal(`<h2>Your photo</h2>${url?`<img src="${url}" alt="Photo of Buttercup Cottage" style="width:100%;border-radius:12px;display:block">`:'<p>Sorry, this browser would not create the picture.</p>'}<p class="small">Press and hold the picture (or right-click it) to save or share it.</p>`)}
 /* ---------- sounds of the garden ---------- */
 function croak(t){const C=AU.ctx;for(let i=0;i<2+Math.floor(rnd()*3);i++){const s=t+i*.18,o=C.createOscillator(),g=C.createGain(),l=C.createOscillator(),lg=C.createGain();o.type='sawtooth';o.frequency.value=140+rnd()*40;l.frequency.value=38;lg.gain.value=.5;l.connect(lg);lg.connect(g.gain);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.025,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.14);const f=C.createBiquadFilter();f.type='lowpass';f.frequency.value=700;o.connect(f);f.connect(g);g.connect(AU.amb);o.start(s);l.start(s);o.stop(s+.16);l.stop(s+.16)}}
-function cricket(t){const C=AU.ctx;for(let i=0;i<3;i++){const s=t+i*.06;note(4300+rnd()*300,s,.04,'sine',.008,AU.amb,.003)}}
+function cricket(t){const C=AU.ctx;for(let i=0;i<3;i++){const s=t+i*.06;note(4300+rnd()*300,s,.05,'sine',.0045,AU.amb,.008)}}
 function owl(t){for(const[d,f]of[[0,420],[.55,380],[.75,380]])note(f,t+d,.45,'sine',.03,AU.amb,.06)}
-function bell(){const C=AU.ctx;if(!C)return;const t=C.currentTime;for(const[r,v]of[[1,.07],[2.76,.035],[5.4,.02],[.5,.03]])note(392*r,t,3.2,'sine',v,AU.sx,.005)}
+function bell(){const C=AU.ctx;if(!C)return;const t=C.currentTime;for(const[r,v]of[[1,.045],[2,.018],[3,.008]])note(392*r,t,2.6/r+.4,'sine',v,AU.sx,.005)}
 function gardenSounds(now){const w=S.week,n=NIGHT;
- if(S.own.pond&&w>=17&&w<=34&&rnd()<(n>.3?.06:.012))croak(now);if(n>.4&&w>=24&&w<=38&&rnd()<.3)cricket(now);if(n>.65&&rnd()<.012)owl(now);
- const mowing=ACT.some(a=>!a.hid&&a.mv&&a.prop==='mower');AU.mow&&AU.mow.gain.setTargetAtTime(mowing?.035:0,now,.4);
- const lars=ACT.find(a=>a.id==='lars');if(lars&&!lars.hid&&lars.act&&lars.act.n==='lounge'&&AU.radio&&rnd()<.3)note(mf(pick([62,64,66,69,71,74])),now,.35,'square',.012,AU.radio,.01);
+ if(S.own.pond&&w>=17&&w<=34&&rnd()<(n>.3?.06:.012))croak(now);if(n>.4&&w>=24&&w<=38&&rnd()<.12)cricket(now);if(n>.65&&rnd()<.012)owl(now);
+ const mowing=GX.nbsnd!==0&&ACT.some(a=>!a.hid&&!a.bg&&a.mv&&a.prop==='mower');AU.mow&&AU.mow.gain.setTargetAtTime(mowing?.014:0,now,1.2);
+ const lars=ACT.find(a=>a.id==='lars');if(GX.nbsnd!==0&&lars&&!lars.hid&&lars.act&&lars.act.n==='lounge'&&AU.radio&&now>(AU.radT||0)){AU.radT=now+rr2(35,70);const PH=[[67,69,71,74,71,69,67],[64,67,69,67,64,62,64],[71,69,67,64,67,69,71]],ph=pick(PH);ph.forEach((m,k)=>note(mf(m),now+k*.42,.5,'triangle',.006,AU.radio,.02))}
  if(AU.rainHP)AU.rainHP.frequency.setTargetAtTime(inside?500:1500,now,.5)}
 
 /* ---------- state ---------- */
@@ -728,8 +728,8 @@ function prizeVisit(){if(S.nom!==S.year)return null;const sc=beauty()+Math.round
 /* winter water */
 function waterTray(ac){if(S.week>=40&&S.water!=='off')ac('Close the water for winter','1 energy · before frost',()=>act(1,0,()=>{S.water='off';log('Closed the water: heater off, both taps closed in the meter well, vent screws open, every tap open, thermal lid back on.','good')}),{pri:S.week>=42})}
 /* church bells from Åby kirke */
-function churchBells(now){const C=AU.ctx;if(!C||!AU.amb)return;if(!AU.bellT)AU.bellT=now+rr2(60,140);if(now<AU.bellT)return;AU.bellT=now+rr2(240,480);if(NIGHT>.6)return;
- const B=[[293.7,.016],[246.9,.014]],n=10+Math.floor(rnd()*6);for(let i=0;i<n;i++){const[f,v]=B[i%2],t=now+.5+i*1.25+rnd()*.08;for(const[r,a]of[[.5,.35],[1,1],[1.19,.45],[1.5,.3],[2,.5],[2.51,.18]])note(f*r,t,4.2/r+.6,'sine',v*a*(inside?.5:1),AU.rev||AU.amb,.004)}}
+function churchBells(now){const C=AU.ctx;if(!C||!AU.amb)return;if(!AU.bellT)AU.bellT=now+rr2(240,420);if(now<AU.bellT)return;AU.bellT=now+rr2(600,1100);if(NIGHT>.25||GX.bells===0||S.weather==='rain')return;
+ const n=6+Math.floor(rnd()*3),f0=[392,349.2],v0=.009*(inside?.6:1);for(let i=0;i<n;i++){const f=f0[i%2],t=now+.5+i*1.6;for(const[r,a]of[[1,1],[2,.45],[3,.2],[4.2,.08]]){note(f*r,t,2.6/r+.4,'sine',v0*a,AU.amb,.004);if(r===1)note(f,t,2.4,'sine',v0*.35,AU.rev,.004)}}}
 
 function kontor(){const c=[];if(!S.own.sign)c.push({l:'Buy a plot number sign',n:'120 kr',kr:120,fn:()=>{S.own.sign=true}});
  if(S.remarks>0)c.push({l:'Talk through your remarks',n:'1 energy',e:1,fn:()=>{if(S.standing>=55&&rnd()<.6){S.remarks--;return out('A fair hearing','<p>The board agrees you’ve put things right. One remark is struck from the record.</p>')}return out('Noted','<p>They listen politely and write it all down. The remark stands.</p>')}});
@@ -1657,12 +1657,12 @@ function openGfx(){const row=(lab,key,opts,fmt)=>`<p class="lb">${lab}</p><div c
  ${row('Frame rate','fps',[30,60],v=>v+' fps')}
  <label class="cb"><input type="checkbox" data-t="soft" ${GX.soft?'checked':''}> Soft shadows</label>
  <label class="cb"><input type="checkbox" data-t="occ" ${GX.occ?'checked':''}> People and animals pass behind objects</label>
- <label class="cb"><input type="checkbox" data-t="fx" ${GX.fx?'checked':''}> Butterflies, birds and falling leaves</label><label class="cb"><input type="checkbox" data-t="marks" ${GX.marks===0?'':'checked'}> Markers over jobs that need doing</label>`);
+ <label class="cb"><input type="checkbox" data-t="fx" ${GX.fx?'checked':''}> Butterflies, birds and falling leaves</label><label class="cb"><input type="checkbox" data-t="marks" ${GX.marks===0?'':'checked'}> Markers over jobs that need doing</label><label class="cb"><input type="checkbox" data-t="bells" ${GX.bells===0?'':'checked'}> Distant church bells</label><label class="cb"><input type="checkbox" data-t="nbsnd" ${GX.nbsnd===0?'':'checked'}> Neighbours' mowers and radio</label>`);
  $('#sMus').onclick=()=>{togMus();openGfx()};$('#sAmb').onclick=()=>{togAmb();openGfx()};$('#sTitle').onclick=()=>{closeModal();title()};$('#sPhoto').onclick=()=>{closeModal();photo(true)};$('#sZoom').onchange=e=>{GX.zoom=e.target.checked?1:0;saveQ();camTo(GX.zoom&&inside)};$('#sTips').onchange=e=>{GX.tips=e.target.checked?1:0;saveQ()};$('#sDay').onchange=e=>{GX.day=e.target.checked?1:0;saveQ()};$('#sMode').onclick=()=>{S.mode=S.mode==='hygge'?'classic':'hygge';save();openGfx()};$('#sTipR').onclick=()=>{S.tipsSeen={};save();toast('Tips will show again')};
  const upd=()=>{const e=$('#gfps');if(!e||!modal.classList.contains('on'))return clearInterval(gi);e.textContent=Math.round(1000/fAvg)},gi=setInterval(upd,500);upd();
  sheet.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=b.dataset.p;GX.preset=p;if(p==='auto')setLvl('high');else{Object.assign(GX,GFXP[p]);GX.lvl=p;saveQ();resize()}openGfx()});
  sheet.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.g.split(':');GX[k]=+v;GX.preset='custom';saveQ();resize();openGfx()});
- sheet.querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{GX[c.dataset.t]=c.checked?1:0;if(c.dataset.t!=='marks')GX.preset='custom';saveQ();dirty=true;openGfx()})}requestAnimationFrame(loop);
+ sheet.querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{GX[c.dataset.t]=c.checked?1:0;if(!['marks','bells','nbsnd'].includes(c.dataset.t))GX.preset='custom';saveQ();dirty=true;openGfx()})}requestAnimationFrame(loop);
 
 /* ---------- autonomous life ---------- */
 let ACT=[],PASS=[],lastFam=null,passT=6;
