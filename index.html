@@ -352,7 +352,7 @@ function showTip(){const id=TQ.shift(),el=$('#tip');if(!id){tipOn=false;el.class
 /* ---------- season goals ---------- */
 const GOALPOOL=[
  {id:'host',n:'Host three gatherings',t:3,v:()=>S.sc.host},{id:'jars',n:'Put up nine jars of preserves',t:9,v:()=>S.sc.jars},{id:'harvest',n:'Bring in eight harvests',t:8,v:()=>S.sc.harvest},
- {id:'gifts',n:'Give four gifts to neighbours',t:4,v:()=>S.sc.gifts},{id:'insp',n:'Pass a garden inspection with no remarks',t:1,v:()=>S.sc.insp},{id:'nature',n:'Reach Nature 60',t:60,v:()=>Math.round(S.bio)},{id:'roses',n:'Have three English roses in bloom at once',t:3,v:()=>S.sc.roseMax||0,ok:()=>(S.roses||[]).length>0},{id:'lego',n:'Finish a Lego kit',t:1,v:()=>S.sc.lego||0},{id:'jig',n:'Finish two jigsaws',t:2,v:()=>S.sc.jig||0},{id:'spot',n:'Spot 6 kinds of wildlife',t:6,v:()=>Object.keys(S.seen||{}).length},{id:'waste',n:'Get rid of 8 loads of garden waste properly',t:8,v:()=>Math.round(S.sc.gw||0)},{id:'fw',n:'Do both fællesarbejde days',t:2,v:()=>S.fw||0},
+ {id:'gifts',n:'Give four gifts to neighbours',t:4,v:()=>S.sc.gifts},{id:'insp',n:'Pass a garden inspection with no remarks',t:1,v:()=>S.sc.insp},{id:'nature',n:'Reach Nature 60',t:60,v:()=>Math.round(S.bio)},{id:'tulips',n:'Plant 100 tulip bulbs',t:4,v:()=>S.sc.tulip||0},{id:'roses',n:'Have three English roses in bloom at once',t:3,v:()=>S.sc.roseMax||0,ok:()=>(S.roses||[]).length>0},{id:'lego',n:'Finish a Lego kit',t:1,v:()=>S.sc.lego||0},{id:'jig',n:'Finish two jigsaws',t:2,v:()=>S.sc.jig||0},{id:'spot',n:'Spot 6 kinds of wildlife',t:6,v:()=>Object.keys(S.seen||{}).length},{id:'waste',n:'Get rid of 8 loads of garden waste properly',t:8,v:()=>Math.round(S.sc.gw||0)},{id:'fw',n:'Do both fællesarbejde days',t:2,v:()=>S.fw||0},
  {id:'beauty',n:'Reach Beauty 70',t:70,v:()=>beauty()},{id:'friend',n:'Become firm friends with a neighbour',t:80,v:()=>Math.max(S.nb.L,S.nb.R,S.nb.B)},{id:'standing',n:'Reach Fællesskab 70',t:70,v:()=>S.standing},
  {id:'show',n:'Win the apple show',t:1,v:()=>S.sc.show},{id:'sell',n:'Earn 500 kr at the harvest market',t:500,v:()=>S.sc.sold},{id:'buys',n:'Add two new things to the garden',t:2,v:()=>S.sc.buys},
  {id:'clean',n:'Garden the whole season without sprays',t:1,v:()=>S.sc.chem?0:S.week>=43?1:0}];
@@ -395,7 +395,7 @@ function openWinter(){const done=(S.goals||[]).filter(g=>g.done).length,plan=S.p
   sheet.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{col=b.dataset.hc;draw()});
   $('#wGo').onclick=()=>{S.kr-=cost;S.plan=plan.slice();if(proj==='paint'){S.houseCol=col;S.hygge+=5;log('Repainted the cottage over the winter.','good')}if(proj==='roof'){S.moss=.15;log('New roofing felt went on in February. Not a drop of rain gets in.','good')}if(proj==='prune')S.winterPrune=1;if(proj==='frame'){S.own.frame=true;log('Built a cold frame from old windows.','good')}
    modal.classList.remove('on');newYear()}};draw()}
-function newYear(){S.year++;S.week=14;S.remarks=0;if(S.warnings>0){S.warnings--;log('A quiet winter: the board has struck one written warning from your record.','good')}S.sf={};S.shade=false;S.flagUp=false;S.honey=false;for(const k in S.hedge)S.hedge[k]+=8;S.grass=3;S.weeds=40;S.clean-=25;S.loo-=25;S.leaves=0;S.fw=0;S.water='on';S.cont=null;if(S.gw)S.gw.s*=.4;S.moss=Math.min(1.6,(S.moss??1)+.2);
+function newYear(){tulipsNewYear();S.year++;S.week=14;S.remarks=0;if(S.warnings>0){S.warnings--;log('A quiet winter: the board has struck one written warning from your record.','good')}S.sf={};S.shade=false;S.flagUp=false;S.honey=false;for(const k in S.hedge)S.hedge[k]+=8;S.grass=3;S.weeds=40;S.clean-=25;S.loo-=25;S.leaves=0;S.fw=0;S.water='on';S.cont=null;if(S.gw)S.gw.s*=.4;S.moss=Math.min(1.6,(S.moss??1)+.2);
  S.beds.forEach(b=>Object.assign(b,{crop:null,g:0,dead:false,ripeFor:0}));if(S.gh.lvl<3)Object.assign(S.gh,{crop:null,g:0,dead:false,ripeFor:0});
  for(const k in S.trees){const t=S.trees[k];t.fruit=0;t.fallen=0;t.pruned=!!S.winterPrune;t.r+=S.winterPrune?-.05:.04}S.trees.pl.over+=S.winterPrune?0:.15;S.energy=8;S.dishes={};newGoals();sowPlan();
  log(`— Year ${S.year} begins. Spring at Buttercup Cottage.`,'good');after();const c=CAL[14]();if(c)card(c)}
@@ -454,7 +454,7 @@ function relWord(v){return v>=80?'Firm friends':v>=60?'Friendly':v>=40?'Cordial'
 function treeR(k){return S.trees[k]?S.trees[k].r:0}
 function shaded(){return S.trees.im.r>3.05}
 function beauty(){let b=52+(winOn()?2:0);b-=Math.max(0,S.grass-3)*6;b-=S.weeds*.35;for(const k in S.hedge)if(S.hedge[k]>S.hedgeLimit)b-=6;b+=S.flowers*6;
- if(S.own.roses)b+=8;if(S.own.climb)b+=5;if(S.own.pergola)b+=5;if(S.own.cherry)b+=3;if(S.own.pear)b+=3;b-=cntFallen()*.5;b-=S.leaves*.3;b-=Math.max(0,gwT()-5)*1.2;b+=Math.min(8,roseBloom()*1.6);return clamp(Math.round(b),0,100)}
+ if(S.own.roses)b+=8;if(S.own.climb)b+=5;if(S.own.pergola)b+=5;if(S.own.cherry)b+=3;if(S.own.pear)b+=3;b-=cntFallen()*.5;b-=S.leaves*.3;b-=Math.max(0,gwT()-5)*1.2;b+=Math.min(8,roseBloom()*1.6)+(tulOn()?Math.min(6,tulCount()/20):0);return clamp(Math.round(b),0,100)}
 function cntFallen(){let f=0;for(const k in S.trees)f+=S.trees[k].fallen||0;return f}
 function mowCost(){return S.own.emower?1:2}
 function trimCost(){return S.own.trimmer?1:2}
@@ -539,7 +539,7 @@ function tray(id){
   ac('Feed the soil',`Soil ${soilWord(b.soil??55)}`,()=>openFeed());
   if((S.inv.compost||0)>=1)ac('Mulch with compost','1 energy · fewer weeds for a month',()=>act(1,0,()=>{add(S.inv,'compost',-1);S.mulch=4;feed(5);log('Mulched the beds with compost. The weeds will struggle now.')}));
   ac('Spray weedkiller','50 kr · quick, but bad for soil and nature',()=>act(0,50,()=>{S.weeds=0;S.beds.forEach(x=>x.soil=Math.max(0,(x.soil??55)-8));log('Sprayed weedkiller on the beds.'+chem(3,'weedkiller'),'bad')}))}
- else if(id==='flowers'){t='The entrance bed';s=`Flowers and ornamentals as you walk in · fullness ${S.flowers}/4 · weeds ${Math.round(S.weeds)}%`;
+ else if(id==='flowers'){t='The entrance bed';s=`Flowers and ornamentals as you walk in · fullness ${S.flowers}/4 · weeds ${Math.round(S.weeds)}%${tulipWord()}`;tulipTray(ac);
   ac('Weed and deadhead','1 energy',()=>act(1,0,()=>{S.weeds-=45;S.hygge+=2;log('Weeded and deadheaded the entrance bed.')}),{pri:1});
   ac('Spray weedkiller','50 kr · bad for bees and soil',()=>act(0,50,()=>{S.weeds=0;log('Sprayed weedkiller on the borders.'+chem(3,'weedkiller'),'bad')}));
   if(S.week>=19&&S.week<=39)ac('Pick a bouquet','1 energy · a good gift',()=>act(1,0,()=>{add(S.inv,'bouquet');log('Picked a bouquet for someone.')}));
@@ -752,6 +752,7 @@ function jobs(){const J=[],o=S.own,add=j=>{if(j)J.push(j)};
  if(S.weeds>45)add(jobFrom('bed0',/^Weed/,`Weeds at ${Math.round(S.weeds)}%`,S.weeds>70?7:4,null));
  if(S.clean<55){const k=S.clean<35?'floors':'tidy',c=CLEAN[k];J.push({id:'house',l:c.l,place:'The cottage',why:`Tidiness ${Math.round(S.clean)}%`,u:S.clean<35?7:3,e:c.e,fn:()=>cleanTask(k),pick:false,at:[7.6,2.6]})}
  if(gwT()>6)add(contOn()?jobFrom('gw',/green container/,'The container is out now',7,[8.5,20.85]):jobFrom('gw',/compost|trailer/i,`${gwWord()} in the heap`,gwT()>10?6:3,[8.5,20.85]));
+ if(S.week>=38&&S.week<=43&&tl().filter(t=>t.yr===S.year).length===0)add(jobFrom('flowers',/^Plant tulips in this bed/,'Plant bulbs now for spring',3,null));
  if(rs().length){const R0=rs();if(roseBloom()>0&&R0.every(r=>AW()-r.dh>=3))add(jobFrom(R0[0].spot,/^Deadhead/,'Faded flowers on the roses',4,RSPOT[R0[0].spot].pts[0]));if(S.week>=13&&S.week<=17&&R0.some(r=>r.pr!==S.year))add(jobFrom(R0[0].spot,/^Spring prune/,'Time to prune the roses',5,RSPOT[R0[0].spot].pts[0]));if(R0.some(r=>r.bs))add(jobFrom(R0[0].spot,/^Pick off black-spot/,'Black spot on a rose',4,RSPOT[R0[0].spot].pts[0]))}
  if(S.week>=41&&S.water!=='off')add(jobFrom('outhouse',/^Close the water/,'Before the frost',S.week>=42?9:4,[1.8,3.5]));
  return J.sort((a,b)=>b.u-a.u)}
@@ -932,6 +933,29 @@ function drawTrellis(){const x0=1.15,x1=2.45,y=4.62;for(let x=x0;x<=x1+.01;x+=.2
  const nf=Math.round(f*30*size);for(let i=0;i<nf;i++){const c=rf(-.62,.62)*size,z=H*rf(.3,.98),p=pj(1.8+c,y+.02,z);rBloom(p,v.c,.075+.02*R())}}
 function drawRosePot(slot){const[x,y]=RSPOT.rp.pts[slot];cyl(x,y,.24,0,.38,'#b8623a','#5a3f26');{const p=pj(x,y,.34);ell(p[0],p[1],.24,.24,'#c9744f');ell(p[0],p[1],.2,.2,'#5a3f26')}const r=rs().find(r=>r.spot==='rp'&&r.slot===slot);if(r){ctx.save();ctx.translate(-.38*.28,-.38*.6);roseShrub(x,y,r,.8);ctx.restore()}}
 
+/* ---------- tulips: plant in autumn, flower in April and May ---------- */
+const TV=[{n:'Apeldoorn',c:'#d62a2a',d:'The classic tall red tulip; comes back for years',per:1},{n:'Queen of Night',c:'#3a1830',d:'Velvety, almost black, very elegant'},{n:'Ballerina',c:'#f07a24',d:'Lily-flowered orange with a sweet scent'},{n:'White Triumphator',c:'#f7f5ee',d:'Pure white and lily-flowered — glows at dusk'},{n:'Angélique',c:'#f4b6c6',d:'Double pale pink, like a little peony'},{n:'Prinses Irene',c:'#f39a3c',d:'Orange flamed with purple; short and sturdy'},{n:'Mixed Darwin hybrids',c:'mix',d:'A cheerful mix of reds, yellows and pinks',per:1}];
+const TSPOT={fb:{n:'the entrance bed',max:4},path:{n:'along the path',max:3}};
+const MIXC=['#d62a2a','#f2c12e','#f4b6c6','#f07a24','#e84a6f'];
+function tl(){return S.tulips||(S.tulips=[])}
+const tulOn=()=>tl().some(t=>t.yr<S.year)&&S.week>=15&&S.week<=20;
+const tulCount=()=>tl().filter(t=>t.yr<S.year).reduce((a,t)=>a+t.n,0);
+function plantTulips(spot){const sp=TSPOT[spot],packs=tl().filter(t=>t.spot===spot).length;if(packs>=sp.max){toast(`No more room ${sp.n}.`);return}
+ card({t:'Tulip bulbs',b:`<p>A bag of 25 bulbs for ${sp.n}, planted 10–15 cm deep with the points up.</p><p class="small">${S.week>=36?'Perfect timing: autumn planting, flowers in April and May.':'Best planted in autumn, but bulbs planted now will still flower next spring.'} 75 kr and 1 energy a bag · room for ${sp.max-packs} more bag${sp.max-packs>1?'s':''} here.</p>`,
+  c:TV.map((v,i)=>({l:v.n,n:v.d,e:1,kr:75,fn:()=>{tl().push({spot,v:i,n:25,yr:S.year,sd:Math.floor(rnd()*1e6)});S.sc.tulip=(S.sc.tulip||0)+1;log(`Planted 25 ${v.n} tulips ${sp.n}. Something to look forward to in April.`,'good');dirty=true}})).concat([{l:'Not now'}])})}
+function tulipTray(ac){if(S.week>=14&&S.week<=43){for(const k of['fb','path']){if(tl().filter(t=>t.spot===k).length<TSPOT[k].max)ac(k==='fb'?'Plant tulips in this bed':'Plant tulips along the path','75 kr · 25 bulbs · '+(S.week>=36?'perfect time':'flower next spring'),()=>plantTulips(k),{pri:S.week>=36&&!tl().length})}}
+ if(tulOn()&&S.tcutW!==S.week)ac('Cut tulips for the table','Free · once a week',()=>act(0,0,()=>{S.tcutW=S.week;add(S.inv,'bouquet');S.hygge+=3;tl().forEach(t=>{if(t.yr<S.year)t.n=Math.max(4,t.n-2)});log('Cut a big bunch of tulips. In the vase they keep growing and bending towards the window.','good')}),{pri:1})}
+function tulipWord(){const n=tulCount(),young=tl().filter(t=>t.yr===S.year).length;if(!tl().length)return'';return n?(tulOn()?` · ${n} tulips in flower`:` · ${n} tulip bulbs resting`):` · ${young*25} tulip bulbs planted for next spring`}
+function tulipsNewYear(){for(const t of tl())t.n=Math.round(t.n*(TV[t.v].per?.9:.7));S.tulips=tl().filter(t=>t.n>=5)}
+function drawTulipSet(list,where){const w=S.week;if(w<13||w>22)return;for(const t of list){if(t.yr>=S.year)continue;const v=TV[t.v];seed(t.sd);const N=Math.round(t.n*.75*Math.max(.5,DET()));const pts=[];
+ for(let i=0;i<N*3&&pts.length<N;i++){const p=where();if(p)pts.push(p)}pts.sort((a,b)=>a[1]-b[1]);
+ const stage=w<15?0:w===15?1:w<=19?2:3;
+ for(const[x,y]of pts){const h=stage===0?.14:.5+R()*.16,b=pj(x,y,0),tp=pj(x,y,h),col=v.c==='mix'?MIXC[Math.floor(R()*MIXC.length)]:v.c;
+  ell(b[0]-.05,b[1]-.07,.045,.12,'#5f8a4a');ell(b[0]+.05,b[1]-.06,.045,.1,'#6f9a52');if(stage===0)continue;line(b,tp,'#5f8a4a',.022);
+  const k=1.5;if(stage===1){ell(tp[0],tp[1],.03*k,.055*k,shd(col,-.1))}else if(stage===2){ell(tp[0],tp[1],.045*k,.06*k,shd(col,-.12));poly([[tp[0]-.045*k,tp[1]-.02*k],[tp[0]-.03*k,tp[1]-.085*k],[tp[0]-.008*k,tp[1]-.03*k],[tp[0]+.008*k,tp[1]-.09*k],[tp[0]+.025*k,tp[1]-.03*k],[tp[0]+.045*k,tp[1]-.08*k],[tp[0]+.045*k,tp[1]-.02*k]],col);ell(tp[0]-.018*k,tp[1]-.02*k,.012*k,.035*k,shd(col,.35))}else{ell(tp[0]+.03,tp[1]+.03,.06,.035,shd(col,-.2))}}}}
+function drawTulipsFB(){drawTulipSet(tl().filter(t=>t.spot==='fb'),()=>{const y=rf(FBT+.25,FBB-.2),x=rf(fbL(y)+.12,fbR(y)-.12);return inFB(x,y)?[x,y]:null})}
+function drawTulipsPath(){drawTulipSet(tl().filter(t=>t.spot==='path'),()=>{const y=rf(8.6,16.8),x=rf(12.9,13.22);return[x,y]})}
+
 /* ---------- calendar & events ---------- */
 const CALN={14:'Standerhejsning — flag up, the season opens (Saturday 12:00)',17:'Fællesarbejde — Saturday 10–12, grill after',18:'Generalforsamling — annual general meeting',21:'Fællesarbejde — Wednesday 17–19',23:'Grundlovsdag — flag day',24:'Havevandring, and the præmiehave committee from HF Frydenlund',25:'Sankt Hans on the green',26:'Grøn container Friday–Sunday · Fællesarbejde Saturday',28:'Sommerfest and fællesspisning',29:'The havekonsulent judges the nominated præmiehaver',32:'Fællesarbejde — Saturday 10–12',33:'Havevandring — garden inspection',36:'Høstmarked — harvest market',37:'Fællesarbejde — Wednesday 17–19',43:'Grøn container Friday–Sunday · Fællesarbejde Saturday · Standernedtagning Sunday'};
 const CAL={
@@ -1022,7 +1046,7 @@ function weekly(){const cards=[];const w=S.week;
  if(shaded()&&!S.sf.shadeNote){S.sf.shadeNote=1;log('The Ingrid Marie now shades the greenhouse. Prune it to let the light back in.','bad')}
  if(S.flagUp){S.flagUp=false;S.standing-=2;rel('L',-3);log('You left the Dannebrog up overnight. Birthe noticed. It must come down at sunset.','bad')}
  if(nKind('dog')&&!S.dogWalked&&rnd()<.4){const dn=fam().pets.filter(p=>p.kind==='dog').map(p=>p.name).join(' and ');cards.push({t:'Woof',b:`<p>${esc(dn)} barked half the afternoon. Birthe leans over the hedge: "Some of us came here for the quiet."</p><p class="small">Walking the dog along the havegang (at the gate) keeps them calm.</p>`,c:[{l:'Apologise and take them for a walk',n:'1 energy',e:1,fn:()=>{rel('L',2);S.hygge+=3}},{l:'Dogs bark, Birthe',fn:()=>{rel('L',-8);if(rnd()<.35)remark('barking dog')}}]})}S.dogWalked=false;
- catsWeek(cards);rosesWeek();if(GWW.includes(w))cards.push(contCard());if(FWW[w])cards.push(fwCard(w));
+ catsWeek(cards);rosesWeek();if(tulOn()){S.hygge+=2;S.bio+=.3;if(S.week===17&&!S.sf.tulLog){S.sf.tulLog=1;log(`The tulips are out — ${tulCount()} of them. People slow down on the havegang to look.`,'good');rel('L',2)}}if(GWW.includes(w))cards.push(contCard());if(FWW[w])cards.push(fwCard(w));
  if(w===15&&!S.own.sign)cards.push({t:'Your number, please',b:'<p>Birthe stops at the gate. "You know the plot number has to be visible from the havegang? For the post, the ambulance… and the board." There are enamel signs in the shop, or at kontortid.</p>',c:[{l:'Buy one now',n:'120 kr',kr:120,fn:()=>{S.own.sign=true;rel('L',3)}},{l:'I’ll see to it'}]});
  if(w===25&&!S.sf.tF1)log('Reminder: the hedge facing the havegang must be cut before 1 July (uge 27).','bad');if(w===27&&!S.sf.tF1)remark('havegang hedge not cut before 1 July');
  if(w===38&&!S.sf.tF2)log('Reminder: cut the havegang hedge again before 1 October (uge 40).','bad');if(w===40&&!S.sf.tF2)remark('havegang hedge not cut again before 1 October');
@@ -1549,7 +1573,7 @@ function objs(){const o=[],ow=S.own,A=(y,d,sh)=>o.push({y,d,sh});const hL=S.hedg
  A(13.4,drawGH,()=>shBox(4.6,11,1.4,2.4,2,.13));
  BEDS.forEach((b,i)=>A(b[1]+b[3],()=>drawBed(i),()=>shBox(b[0],b[1],b[2],b[3],.45,.18)));
  for(const k in S.trees)A(T[k].y+.1,()=>treeTrunk(k),()=>shDisc(T[k].x,T[k].y,S.trees[k].r*.95,treeZ(k),.24));
- A(23.95,drawFlowers);if(ow.roses)A(5.6,drawRoses);
+ A(23.95,drawFlowers);if(S.tulips&&S.tulips.length){A(23.96,drawTulipsFB);A(16.9,drawTulipsPath)}if(ow.roses)A(5.6,drawRoses);
  A(6.9,drawPatio,()=>{if(ow.pergola)shBox(11.8,2.2,3.2,4,2.4,.1)});
  if(ow.pizza)A(8.0,drawPizza,()=>shBox(11.9,7.0,1.1,1,1.4));if(ow.range)A(6.95,drawRange,()=>shBox(5.2,6.3,1.1,.65,.9));if(ow.smoker)A(6.5,drawSmoker,()=>shBox(6.5,6.0,.5,.45,1.1));if(ow.fire)A(8.9,drawFireBowl);
  if(ow.hive)A(15.7,drawHive,()=>shBox(1.3,15.1,.7,.6,1.1));if(ow.compost)A(21.6,drawCompost,()=>shBox(6.6,20.6,1,1,.7));if(ow.barrel)A(14,drawBarrel,()=>shDisc(6.3,13.9,.33,1,.2));
